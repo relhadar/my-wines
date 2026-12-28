@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a0d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="היינות שלי">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>מלאי היינות שלי</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0a11);--ink:light-dark(#2b0915,#fbeaf0);--soft:light-dark(#6f4a57,#cda5b3);--line:light-dark(#ead9df,#452230);--panel:light-dark(#fbf1f4,#2a121c);--wine:light-dark(#8c1738,#ff8fa9);--on:light-dark(#fff,#2b0915);--band:#4a0d22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Suez One",Heebo,serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:var(--panel);padding:8px 16px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.go{background:var(--wine);color:var(--on);font-weight:700}
+.w{max-width:900px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding-block:22px 18px}
+header .t{display:flex;justify-content:space-between;align-items:end;gap:12px}
+h1{font-size:34px}
+#total{font-size:16px;text-align:end;color:#f6d3dd}
+#rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:18px}
+#rack>*{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:#350817;border:0;box-shadow:inset 0 3px 5px #0006}
+#rack button{background:radial-gradient(circle at 50% 50%,#0003 0 22%,transparent 23% 52%,#0002 53% 60%,transparent 61%),linear-gradient(145deg,#fff5,#0002),var(--c);box-shadow:0 2px 3px #0006}
+#rack .off{opacity:.22}
+#rack .more{display:grid;place-items:center;font-size:14px}
+.red{--c:#c4294f}.white{--c:#f2df80}.rose{--c:#ff9fb0}.spark{--c:#dfeab4}.orange{--c:#ee8636}.sweet{--c:#bf851c}.none{--c:#a98f98}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{background:#ffffff1c;color:#fff;border-radius:22px;padding:6px 14px;display:flex;gap:8px;align-items:center}
+.chips [aria-pressed=true]{background:#fff;color:#4a0d22;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 0 0 1px #0003}
+</style>
+<header><div class="w">
+<div class="t"><h1>מלאי היינות שלי</h1><div id="total"></div></div>
+<div id="rack" aria-label="מתקן הבקבוקים"></div>
+<div class="chips" id="colors"></div>
+</div></header>
+
+<style>
+#msg{background:var(--panel);padding:12px 16px;border-radius:12px;margin-top:16px}
+#pend{width:100%;margin-top:16px;text-align:start;background:#ffd9e0;color:#4a0d22;font-weight:700}
+.bar{display:flex;gap:8px;margin-block:16px 4px}
+input,select,textarea{width:100%;min-height:46px;background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:8px 12px;font-size:16px}
+.bar select{width:auto;max-width:45%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}
+.row>.o{background:none;text-align:start;padding:0;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;border-radius:6px}
+.row .dot{margin-top:6px;width:18px;height:18px}
+.row b{font-size:17px;display:block;overflow-wrap:anywhere}
+.s{color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.end{text-align:center;display:grid;gap:4px;justify-items:center}
+.q{font-weight:700;font-size:15px}
+.avg{display:inline-block;background:var(--wine);color:var(--on);border-radius:8px;padding:0 8px;font-weight:700;font-size:15px}
+.empty{text-align:center;padding:36px 8px}.empty h2{font-size:26px;margin-bottom:8px}.empty p{margin:0 auto 18px;max-width:34ch;color:var(--soft)}
+h3.m{font-size:20px;margin:24px 0 4px}
+#v-backup h2{font-size:28px;margin:26px 0 8px}#v-backup p{max-width:60ch}#v-backup button{margin-block:4px}
+</style>
+<section id="login" class="w" hidden>
+<form id="lf" style="max-width:420px;margin:28px auto;display:grid;gap:14px">
+<h2 style="font-size:28px">כניסה</h2>
+<div><label for="em">מייל</label><input id="em" type="email" dir="ltr" autocomplete="username" required></div>
+<div><label for="pw">סיסמה</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required></div>
+<p id="lerr" class="bad" role="alert" style="margin:0"></p>
+<button class="go">כניסה</button>
+<button type="button" id="forgot">שכחתי סיסמה</button>
+</form></section>
+<main class="w">
+<div id="msg" role="status">טוען את המלאי…</div>
+<section id="v-stock">
+<button id="pend" hidden></button>
+<div class="bar"><input id="q" type="search" placeholder="חיפוש יין, יקב, זן או אזור" aria-label="חיפוש"><select id="sort" aria-label="מיון"><option value="new">נוספו לאחרונה</option><option value="winery">לפי יקב</option><option value="vintage">לפי בציר</option><option value="price">לפי מחיר</option><option value="score">לפי ציון</option></select></div>
+<div id="list"></div>
+</section>
+<section id="v-hist" hidden>
+<div class="bar"><input id="hq" type="search" placeholder="חיפוש בהיסטוריה" aria-label="חיפוש בהיסטוריה"><select id="hf" aria-label="סינון"><option value="">הכול</option><option value="p">ממתין לדירוג</option></select></div>
+<div id="hist"></div>
+</section>
+<section id="v-backup" hidden>
+<h2>גיבוי</h2>
+<p>הקובץ כולל את כל היינות, ההיסטוריה והדירוגים. כדאי לשמור אותו באפליקציית "קבצים" או לשלוח לעצמך במייל.</p>
+<p class="s" id="last"></p>
+<button class="go" id="save">הורדת קובץ גיבוי</button> <button id="copy">העתקת הגיבוי כטקסט</button>
+<h2>שחזור</h2>
+<p>בוחרים קובץ גיבוי, או מדביקים טקסט שהועתק. שום דבר לא משתנה לפני שתאשר.</p>
+<label for="file">קובץ גיבוי</label><input id="file" type="file" accept=".json,application/json,text/plain">
+<label for="paste">או טקסט גיבוי</label><textarea id="paste" rows="3" dir="ltr"></textarea>
+<button id="check">בדיקת הגיבוי</button>
+<h2>חשבון</h2>
+<p class="s" id="who"></p><button id="out">יציאה מהחשבון</button>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:8px}
+nav button{background:none;padding:6px 2px;min-height:48px}
+nav [aria-current=page]{color:var(--wine);font-weight:700;background:var(--panel)}
+nav .go{background:var(--wine)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92dvh;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a0a11b0}
+#sheet>form{padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px 10px;z-index:1}
+.top h2{font-size:26px;overflow-wrap:anywhere}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g .f{grid-column:1/-1}
+label{display:block;font-weight:500;margin-bottom:4px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;padding:0;margin-bottom:4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{display:flex;gap:8px;align-items:center;padding:6px 14px}
+.pick [aria-pressed=true],.ten [aria-pressed=true]{background:var(--wine);color:var(--on);font-weight:700}
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ten button{padding:4px}
+.guest{display:grid;grid-template-columns:minmax(0,1fr) 92px 48px;gap:8px;margin-top:8px}.guest button{padding:0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--wine);cursor:pointer}
+summary::before{content:"+";margin-inline-end:8px;font-size:22px}details[open]>summary::before{content:"−"}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.act .go{flex:1 1 180px}
+.known{background:#ffd9e0;color:#4a0d22;border-radius:12px;padding:12px}.known button{background:#4a0d22;color:#fff;margin-top:8px}
+.big{display:flex;align-items:center;gap:14px;background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}.big strong{font:40px/1 "Suez One",serif;color:var(--wine)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.bad{color:light-dark(#b00020,#ff9a9a)}
+#err{margin:10px 0 0}
+#toast{position:fixed;inset-inline:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:#2b0915;color:#fff;border-radius:12px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5;min-height:48px;border:1px solid #6b3547}
+#toast button{background:none;color:#ffc2d0;font-weight:700}
+</style>
+<nav><div class="w">
+<button id="n-stock" data-tab="stock">מלאי</button>
+<button id="add" class="go">הוספת יין</button>
+<button id="n-hist" data-tab="hist">היסטוריה</button>
+<button id="n-backup" data-tab="backup">גיבוי</button>
+</div></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="lists" hidden></div>
+
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=[['red','אדום','אדומים'],['white','לבן','לבנים'],['rose','רוזה','רוזה'],['spark','מבעבע','מבעבעים'],['orange','כתום','כתומים'],['sweet','קינוח','קינוח']];
+const cc=c=>COL.some(x=>x[0]===c)?c:'none';
+const colName=c=>(COL.find(x=>x[0]===c)||[])[1]||'';
+const USES=['יומיומי','אירוח','מיוחד','יישון','בישול'];
+const SUG={country:['ישראל','דרום אפריקה','צרפת','יוון','פורטוגל','איטליה','ספרד'],
+region:['רמת הגולן','גליל עליון','גליל תחתון','הרי ירושלים','הרי יהודה','שפלת יהודה','שומרון','הנגב','סטלנבוש'],
+grape:['קברנה סוביניון','מרלו','סירה','קברנה פרנק','פטי ורדו','קריניאן','גרנאש','ארגמן','מרסלאן','פינו נואר','פינוטאז׳','בלנד אדום','שרדונה','סוביניון בלאן','ריזלינג','גוורצטרמינר','שנין בלאן','ויונייה','מוסקט','בלנד לבן'],winery:[],supplier:[],place:['מקרר יין','ארון']};
+let db=null,wines=[],drinks=[],meta={},okW=false,okD=false,tab='stock',color='',S=null,busy=false,dead=false;
+const ready=()=>okW&&okD&&!dead;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?s.split('-').reverse().map(Number).join('.'):'';
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const wine=id=>wines.find(w=>w.id===id);
+const title=w=>w.name||w.nameEn||w.winery||'יין ללא שם';
+const sub=w=>[w.name||w.nameEn?w.winery:'',w.vintage,w.grape].filter(Boolean).join(' · ');
+const mean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null;
+const rates=d=>(d.ratings||[]).map(r=>+r.score).filter(n=>n>=1&&n<=10);
+const tast=id=>drinks.filter(d=>d.wineId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const avg=w=>mean(tast(w.id).flatMap(rates))??(w.score||null);
+const verdict=a=>a>=8?'אהבנו מאוד':a>=6.5?'אהבנו':a>=5?'היה בסדר':'לא אהבנו';
+const norm=s=>String(s||'').toLowerCase().replace(/["'׳״.,\-\s]/g,'');
+const isP=d=>d.pending===true;
+
+/* ---------- views ---------- */
+function setTab(t){tab=t;for(const k of['stock','hist','backup']){$('v-'+k).hidden=k!==t;k===t?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current')}scrollTo(0,0)}
+const hay=w=>[w.winery,w.name,w.nameEn,w.vintage,w.grape,w.region,w.country,w.supplier,w.use,w.place,w.notes].join(' ').toLowerCase();
+function render(){
+  const inS=wines.filter(w=>w.qty>0),n=inS.reduce((s,w)=>s+w.qty,0);
+  $('total').textContent=okW?(n===1?'בקבוק אחד':n+' בקבוקים'):'';
+  const ord=['white','spark','rose','orange','red','sweet','none'];
+  const bot=[...inS].sort((a,b)=>ord.indexOf(cc(a.color))-ord.indexOf(cc(b.color))).flatMap(w=>Array(w.qty).fill(w));
+  const max=96,sh=bot.slice(0,max),pad=Math.max(0,24-sh.length);
+  $('rack').innerHTML=sh.map(w=>`<button class="${cc(w.color)} ${color&&color!=='gone'&&cc(w.color)!==color?'off':''}" data-w="${esc(w.id)}" aria-label="${esc(title(w)+' '+(w.vintage||''))}"></button>`).join('')+(bot.length>max?`<span class="more">+${bot.length-max}</span>`:'')+'<span></span>'.repeat(pad);
+  const gone=wines.filter(w=>!(w.qty>0)).length;
+  const cs=[...COL.map(c=>[c[0],c[2]]),['none','בלי צבע']].map(([k,l])=>[k,l,inS.filter(w=>cc(w.color)===k).reduce((s,w)=>s+w.qty,0)]).filter(x=>x[2]);
+  if(gone)cs.push(['gone','נגמרו',gone]);
+  if(color&&!cs.some(x=>x[0]===color))color='';
+  $('colors').innerHTML=cs.map(([k,l,c])=>`<button data-color="${k}" aria-pressed="${k===color}">${k==='gone'?'':`<span class="dot ${k}"></span>`}${l} ${c}</button>`).join('');
+  const p=drinks.filter(isP).length;$('pend').hidden=!p;$('pend').textContent=p===1?'בקבוק אחד ממתין לדירוג':p+' בקבוקים ממתינים לדירוג';
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let L=(color==='gone'?wines.filter(w=>!(w.qty>0)):q.length&&!color?wines:inS).filter(w=>(!color||color==='gone'||cc(w.color)===color)&&q.every(t=>hay(w).includes(t)));
+  const so=$('sort').value,he=(a,b)=>String(a||'').localeCompare(String(b||''),'he');
+  L=[...L].sort((a,b)=>so==='winery'?he(a.winery,b.winery)||he(a.name,b.name):so==='vintage'?(a.vintage||9999)-(b.vintage||9999):so==='price'?(b.price||0)-(a.price||0):so==='score'?(avg(b)||0)-(avg(a)||0):(b.created||0)-(a.created||0));
+  $('list').innerHTML=!okW?'':L.length?L.map(w=>{const a=avg(w);return`<div class="row"><button class="o" data-w="${esc(w.id)}"><span class="dot ${cc(w.color)}"></span><span><b>${esc(title(w))}</b><span class="s">${esc(sub(w))}${w.price?` · ₪${esc(w.price)}`:''}</span>${a?` <span class="avg">${a}</span>`:''}</span></button><div class="end">${w.qty>0?`<span class="q">${w.qty===1?'בקבוק אחד':w.qty+' בקבוקים'}</span><button data-open="${esc(w.id)}">פתחתי</button>`:`<span class="s">נגמר</span><button data-buy="${esc(w.id)}">קניתי שוב</button>`}</div></div>`}).join(''):
+   wines.length?'<div class="empty"><h2>לא נמצא יין מתאים</h2><p>אפשר לשנות את החיפוש או לבטל את הסינון.</p></div>':'<div class="empty"><h2>המתקן עוד ריק</h2><p>הוסף את הבקבוק הראשון, והוא יופיע במתקן בצבע שלו.</p><button class="go" data-add>הוספת יין ראשון</button></div>';
+  const hq=$('hq').value.trim().toLowerCase();
+  const H=drinks.filter(d=>(!$('hf').value||isP(d))&&(!hq||[hay(d.wine||{}),d.notes,...(d.ratings||[]).map(r=>r.who)].join(' ').toLowerCase().includes(hq))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+  let mo='';
+  $('hist').innerHTML=!okD?'':H.length?H.map(d=>{const w=d.wine||{},a=mean(rates(d)),m=(d.date||'').slice(0,7);let h='';if(m!==mo){mo=m;const[y,x]=m.split('-').map(Number);h=`<h3 class="m">${x?esc(new Date(y,x-1,1).toLocaleDateString('he-IL',{month:'long',year:'numeric'})):'ללא תאריך'}</h3>`}
+   return h+`<div class="row"><button class="o" data-d="${esc(d.id)}"><span class="dot ${cc(w.color)}"></span><span><b>${esc(title(w))}</b><span class="s">${esc([sub(w),fmt(d.date)].filter(Boolean).join(' · '))}</span>${(d.ratings||[]).length?`<br><span class="s">${esc(d.ratings.map(r=>r.who+' '+r.score).join(' · '))}</span>`:''}${d.notes?`<br><span class="note">${esc(d.notes)}</span>`:''}</span></button><div class="end">${a?`<span class="avg">${a}</span>`:isP(d)?`<button data-d="${esc(d.id)}">דרג</button>`:'<span class="s">ללא דירוג</span>'}</div></div>`}).join(''):`<div class="empty"><h2>${drinks.length?'אין תוצאות':'עוד לא נפתח בקבוק'}</h2><p>${drinks.length?'אפשר לשנות את החיפוש או הסינון.':'כשתלחץ "פתחתי" ליד יין, הוא ירד מהמלאי ויישמר כאן.'}</p></div>`;
+  $('last').textContent=meta.lastBackup?'גיבוי אחרון: '+fmt(meta.lastBackup):'עדיין לא נעשה גיבוי.';
+  $('lists').innerHTML=Object.keys(SUG).map(k=>`<datalist id="l-${k}">${[...new Set([...wines.map(w=>w[k]).filter(Boolean),...SUG[k]])].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('')+`<datalist id="l-who">${[...new Set(drinks.flatMap(d=>(d.ratings||[]).map(r=>r.who)))].filter(x=>x&&x!=='אני').map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+}
+let tt;
+function toast(t,undo){clearTimeout(tt);const e=$('toast');e.textContent='';const s=document.createElement('span');s.textContent=t;e.append(s);if(undo){const b=document.createElement('button');b.textContent='ביטול';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;tt=setTimeout(()=>e.hidden=true,undo?8000:4000)}
+
+/* ---------- storage ---------- */
+const HE=e=>e?.message==='timeout'?'השרת עוד לא אישר את השמירה. בדוק את החיבור ונסה שוב.':e?.code==='resource-exhausted'?'המכסה החינמית להיום נגמרה. נסה שוב מחר.':e?.code==='permission-denied'?'אין הרשאה לשמור. צריך לבדוק את כללי ההרשאה ב-Firebase.':'השמירה לא הצליחה. נסה שוב.';
+const lim=p=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r(new Error('timeout')),15000))]).finally(()=>clearTimeout(t))};
+const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.id;return c};
+async function put(c,id,o){const f=()=>lim(db.doc(c+'/'+id).set(strip(o)));try{await f()}catch(e){if(!['unavailable'].includes(e?.code))throw e;await new Promise(r=>setTimeout(r,1500+Math.random()*1000));await f()}}
+const del=(c,id)=>lim(db.doc(c+'/'+id).delete());
+function err(t){const e=$('err');if(e){e.textContent=t;e.scrollIntoView({block:'nearest'})}else toast(t)}
+async function run(f){if(busy)return;if(!ready()){err('הנתונים עוד לא נטענו. נסה שוב בעוד רגע.');return}busy=true;const bs=[...$('sheet').querySelectorAll('button')];bs.forEach(b=>b.disabled=true);try{await f()}catch(e){console.error(e);err(HE(e))}finally{busy=false;bs.forEach(b=>b.disabled=false)}}
+
+/* ---------- sheets ---------- */
+const val=i=>($(i)?.value??'').trim();
+const vals=()=>Object.fromEntries([...$('sheet').querySelectorAll('input,select,textarea')].filter(e=>e.id).map(e=>[e.id,e.value]));
+const num=(v,min,max)=>{const n=parseFloat(String(v).replace(',','.'));return Number.isFinite(n)&&n>=min&&n<=max?n:null};
+function close(){S=null;$('sheet').close()}
+function open(s){S=s;draw();if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0}
+const F=(id,l,v,x='',c='')=>`<div class="${c}"><label for="f-${id}">${l}</label><input id="f-${id}" value="${esc(v)}" ${x} autocomplete="off"></div>`;
+const ten=()=>`<fieldset><legend>הדירוג שלי</legend><div class="ten">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-me="${n}" aria-pressed="${S.me===n}">${n}</button>`).join('')}</div></fieldset>`;
+const guests=()=>`<div id="guests">${S.guests.map((g,i)=>`<div class="guest"><input id="g-n${i}" list="l-who" placeholder="שם האורח" aria-label="שם האורח" value="${esc(g.who)}" autocomplete="off"><select id="g-s${i}" aria-label="דירוג האורח"><option value="">ציון</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${+g.score===n?'selected':''}>${n}</option>`).join('')}</select><button type="button" data-rmg="${i}" aria-label="הסרת אורח">✕</button></div>`).join('')}</div><button type="button" data-addg style="margin-top:8px">הוספת דירוג של אורח</button>`;
+const keepG=()=>{S.guests=S.guests.map((g,i)=>({who:val('g-n'+i),score:val('g-s'+i)}))};
+const top_=t=>`<div class="top"><h2>${esc(t)}</h2><button type="button" data-close>סגירה</button></div>`;
+const errP='<p id="err" class="bad" role="alert"></p>';
+function draw(){
+  let h='';const k=S.k;
+  if(k==='form'){const w=S.id?wine(S.id)||{}:S.pre||{};S.color??=w.color||'';
+   h=top_(S.id?'עריכת יין':'יין חדש')+`<div class="g">
+   ${F('winery','יקב',w.winery,'list="l-winery"','f')}${F('name','שם היין',w.name,'','f')}${F('nameEn','שם באנגלית',w.nameEn,'dir="ltr"','f')}
+   <div class="f" id="known"></div>
+   <fieldset class="f"><legend>צבע</legend><div class="pick">${COL.map(c=>`<button type="button" data-pc="${c[0]}" aria-pressed="${S.color===c[0]}"><span class="dot ${c[0]}"></span>${c[1]}</button>`).join('')}</div></fieldset>
+   ${F('vintage','בציר',w.vintage,'inputmode="numeric" placeholder="שנה"')}${F('qty','כמות בקבוקים',S.id?w.qty??0:1,'inputmode="numeric"')}
+   ${F('price','מחיר לבקבוק (₪)',w.price,'inputmode="decimal"')}<div><label for="f-use">שימוש עיקרי</label><select id="f-use"><option value="">לא נבחר</option>${USES.map(u=>`<option ${w.use===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
+   <details ${S.id?'open':''}><summary>פרטים נוספים</summary><div class="g">
+   ${F('grape','זן',w.grape,'list="l-grape"','f')}${F('region','אזור',w.region,'list="l-region"')}${F('country','מדינה',w.country,'list="l-country"')}
+   ${F('supplier','ספק או חנות',w.supplier,'list="l-supplier"')}${F('bought','מועד רכישה',w.bought,'type="date"')}
+   ${F('from','לשתות משנת',w.from,'inputmode="numeric"')}${F('to','לשתות עד שנת',w.to,'inputmode="numeric"')}
+   ${F('place','מיקום (לא חובה)',w.place,'list="l-place"')}${F('score','ציון שלי מהעבר, 1–10',w.score,'inputmode="decimal"')}
+   <div class="f"><label for="f-notes">הערות</label><textarea id="f-notes" rows="3">${esc(w.notes)}</textarea></div></div></details>
+   ${errP}<div class="act"><button class="go" value="save">שמירה</button>${S.id?'':'<button value="more">שמירה והוספת עוד יין</button>'}</div>`}
+  if(k==='wine'){const w=wine(S.id);if(!w){close();return}const a=avg(w),T=tast(w.id),R=T.flatMap(rates).length;
+   const D=[['יקב',w.winery],['שם באנגלית',w.nameEn],['צבע',colName(w.color)],['בציר',w.vintage],['זן',w.grape],['אזור',w.region],['מדינה',w.country],['מחיר',w.price?'₪'+w.price:''],['ספק',w.supplier],['נרכש',fmt(w.bought)],['חלון שתייה',w.from||w.to?[w.from,w.to].filter(Boolean).join(' עד '):''],['שימוש',w.use],['מיקום',w.place]].filter(x=>x[1]);
+   h=top_(title(w))+`<div class="big">${a?`<strong>${a}</strong><div><b>${verdict(a)}</b><br><span class="s">${R?(R===1?'דירוג אחד':'ממוצע של '+R+' דירוגים'):'הציון שלי מהעבר'}</span></div>`:'<span>עוד אין דירוג ליין הזה.</span>'}</div>
+   <p><b>${w.qty>0?(w.qty===1?'בקבוק אחד במלאי':w.qty+' בקבוקים במלאי'):'נגמר מהמלאי'}</b></p>
+   <dl>${D.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>${w.notes?`<p class="note">${esc(w.notes)}</p>`:''}
+   ${T.length?`<h3 class="m">טעימות</h3>${T.map(d=>`<div class="row"><button type="button" class="o" data-d="${esc(d.id)}"><span class="dot ${cc(w.color)}"></span><span><b>${fmt(d.date)}</b><span class="s">${esc((d.ratings||[]).map(r=>r.who+' '+r.score).join(' · ')||(isP(d)?'ממתין לדירוג':'ללא דירוג'))}</span>${d.notes?`<br><span class="note">${esc(d.notes)}</span>`:''}</span></button></div>`).join('')}`:''}
+   ${errP}<div class="act">${w.qty>0?'<button type="button" class="go" data-open="'+esc(w.id)+'">פתחתי בקבוק</button>':''}<button type="button" data-buy="${esc(w.id)}">קניתי עוד</button><button type="button" data-edit="${esc(w.id)}">עריכה</button><button type="button" class="bad" data-ask>מחיקה</button></div>
+   <div id="ask" hidden><p>למחוק את כרטיס היין לגמרי? ההיסטוריה שלו תישאר. אם הבקבוק נשתה, עדיף "פתחתי בקבוק".</p><button type="button" class="bad" data-delw>כן, למחוק</button></div>`}
+  if(k==='drink'){const d=S.edit?drinks.find(x=>x.id===S.id):null,w=S.edit?d?.wine:wine(S.wid);if(!w){close();return}
+   h=top_(S.edit?'עריכת טעימה':'פתחתי בקבוק')+`<p><b>${esc(title(w))}</b> <span class="s">${esc(sub(w))}</span></p>
+   <div style="display:grid;gap:16px">${F('date','תאריך',S.edit?d.date:S.day,'type="date"')}${ten()}<div>${guests()}</div>
+   <div><label for="f-notes">הערות טעימה</label><textarea id="f-notes" rows="3" placeholder="איך היה, ועם איזה אוכל">${esc(d?.notes)}</textarea></div></div>
+   ${S.edit?'':'<p class="s">אפשר לשמור בלי דירוג. הבקבוק יחכה לדירוג בהיסטוריה.</p>'}
+   ${errP}<div class="act"><button class="go" value="save">${S.edit?'שמירה':'הורדה מהמלאי ושמירה'}</button>${S.edit&&isP(d)?'<button value="skip">בלי דירוג</button>':''}${S.edit?'<button type="button" class="bad" data-ask>מחיקה</button>':''}</div>
+   ${S.edit?`<div id="ask" hidden><p>מה לעשות עם הרישום?</p>${wine(d.wineId)?'<button type="button" data-deld="back">מחיקה והחזרת הבקבוק למלאי</button> ':''}<button type="button" class="bad" data-deld="only">מחיקה מההיסטוריה בלבד</button></div>`:''}`}
+  if(k==='buy'){const w=wine(S.id);if(!w){close();return}const a=avg(w);
+   h=top_('קניתי עוד')+`<p><b>${esc(title(w))}</b> <span class="s">${esc(sub(w))}</span></p>${a?`<div class="big"><strong>${a}</strong><b>${verdict(a)}</b></div>`:''}
+   <div class="g">${F('qty','כמה בקבוקים',1,'inputmode="numeric"')}${F('price','מחיר לבקבוק (₪)',w.price,'inputmode="decimal"')}${F('supplier','ספק או חנות',w.supplier,'list="l-supplier"')}${F('bought','מועד רכישה',S.day,'type="date"')}</div>
+   <p class="s">בציר אחר? עדיף לפתוח לו כרטיס נפרד. <button type="button" data-other="${esc(w.id)}">כרטיס לבציר אחר</button></p>${errP}<div class="act"><button class="go" value="save">הוספה למלאי</button></div>`}
+  if(k==='restore'){h=top_('שחזור מגיבוי')+`<p>בגיבוי ${S.at?'מתאריך '+esc(fmt(S.at))+' ':''}יש ${S.data.wines.length} כרטיסי יין ו־${S.data.drinks.length} רישומי היסטוריה. כרגע יש אצלך ${wines.length} כרטיסים ו־${drinks.length} רישומים.</p>
+   <p><b>השלמה:</b> מוסיף ומעדכן לפי הגיבוי, ולא מוחק דבר.<br><b>החלפה מלאה:</b> מחזיר בדיוק למצב שבגיבוי, ומוחק כל מה שנוסף מאז.</p><p id="prog" class="s"></p>${errP}
+   <div class="act"><button class="go" value="merge">השלמה</button><button type="button" class="bad" data-ask>החלפה מלאה</button></div><div id="ask" hidden><p>כל מה שלא נמצא בגיבוי יימחק, ואי אפשר לבטל.</p><button class="bad" value="replace">כן, להחליף הכול</button></div>`}
+  $('sheet').innerHTML=`<form method="dialog" novalidate>${h}</form>`;
+  if(S.vals)for(const[i,v]of Object.entries(S.vals))if($(i))$(i).value=v;
+  if(k==='form')known();
+}
+function known(){const e=$('known');if(!e||S.id)return;const n=norm(val('f-name')),en=norm(val('f-nameEn')),y=norm(val('f-winery'));
+  const M=(n||en)?wines.filter(w=>(n&&norm(w.name)===n||en&&norm(w.nameEn)===en)&&(!y||!w.winery||norm(w.winery)===y)):[];
+  e.innerHTML=M.slice(0,3).map(w=>{const a=avg(w);return`<div class="known"><b>היין הזה כבר מוכר${w.vintage?', בציר '+esc(w.vintage):''}.</b> ${a?verdict(a)+', ציון '+a+'.':'עוד לא דורג.'}<br><button type="button" data-buy="${esc(w.id)}">זה אותו יין ובציר, קניתי עוד</button></div>`}).join('')}
+const snapW=w=>Object.fromEntries(['winery','name','nameEn','vintage','color','grape','region','country','price'].filter(k=>w[k]!=null&&w[k]!=='').map(k=>[k,w[k]]));
+const newDrink=id=>open({k:'drink',wid:id,id:nid(),me:null,guests:[],day:today(),qty:wine(id).qty});
+const editDrink=id=>{const d=drinks.find(x=>x.id===id);if(d){const r=d.ratings||[];open({k:'drink',edit:1,id,me:r.find(x=>x.who==='אני')?.score||null,guests:r.filter(x=>x.who!=='אני').map(x=>({...x}))})}};
+
+async function submit(v){
+  if(S.k==='form'){
+   const t={};for(const k of['winery','name','nameEn','grape','region','country','supplier','place','notes','use','bought'])t[k]=val('f-'+k);
+   if(!t.winery&&!t.name&&!t.nameEn)return err('צריך למלא לפחות יקב או שם יין.');
+   for(const[k,l,a,b,int]of[['vintage','הבציר',1900,2100,1],['qty','הכמות',0,999,1],['price','המחיר',0,100000],['from','שנת ההתחלה',1900,2200,1],['to','שנת הסיום',1900,2200,1],['score','הציון',1,10]]){const r=val('f-'+k);if(!r){t[k]=null;continue}const n=num(r,a,b);if(n===null||int&&n%1)return err(`${l} לא תקינה או לא תקין. בדוק את השדה "${$('f-'+k).labels[0].textContent}".`);t[k]=n}
+   if(t.qty===null)return err('צריך למלא כמות.');
+   if(t.from&&t.to&&t.from>t.to)return err('שנת הסיום מוקדמת משנת ההתחלה.');
+   const old=S.id?wine(S.id):null;S.nid??=nid();const id=S.id||S.nid;
+   const o={...(old||{created:Date.now(),buys:t.qty?[{qty:t.qty,price:t.price,supplier:t.supplier,date:t.bought}]:[]}),...t,color:S.color};
+   await run(async()=>{await put('wines',id,o);const nm=title(o);if(v==='more'){open({k:'form',pre:{supplier:t.supplier,bought:t.bought,country:t.country}});toast(nm+' נשמר')}else{close();toast(old?'השינויים נשמרו':nm+' נוסף למלאי')}})}
+  else if(S.k==='drink'){
+   keepG();const R=S.me?[{who:'אני',score:S.me}]:[];
+   for(const g of S.guests){if(!g.who&&!g.score)continue;if(!g.who||!g.score)return err('לכל אורח צריך גם שם וגם ציון.');R.push({who:g.who,score:+g.score})}
+   const date=val('f-date');if(!date)return err('צריך לבחור תאריך.');
+   if(S.edit){const d=drinks.find(x=>x.id===S.id);if(!d)return close();await run(async()=>{await put('drinks',d.id,{...d,date,notes:val('f-notes'),ratings:R,pending:v==='skip'?false:R.length?false:d.pending===true});close();toast('נשמר')})}
+   else{const w=wine(S.wid),s=S;if(!w)return close();
+    await run(async()=>{const d={wineId:w.id,wine:snapW(w),date,notes:val('f-notes'),ratings:R,pending:!R.length,created:Date.now()};
+     await put('drinks',s.id,d);
+     try{await put('wines',w.id,{...wine(w.id),qty:Math.max(0,s.qty-1)})}catch(e){del('drinks',s.id).catch(()=>{});throw e}
+     close();toast(R.length?'ירד מהמלאי ונשמר בהיסטוריה':'ירד מהמלאי. ממתין לדירוג',()=>run(()=>back(s.id,true)))})}}
+  else if(S.k==='buy'){const w=wine(S.id),q=num(val('f-qty'),1,999),pr=val('f-price'),p=pr?num(pr,0,100000):null;
+   if(!q||q%1)return err('צריך למלא כמות בקבוקים.');if(pr&&p===null)return err('המחיר לא תקין.');
+   S.base??=w.qty||0;const b={qty:q,price:p,supplier:val('f-supplier'),date:val('f-bought')},o={...w,qty:S.base+q,price:p??w.price??null,supplier:b.supplier,bought:b.date,buys:[...(S.buys??=w.buys||[]),b]};
+   await run(async()=>{await put('wines',w.id,o);close();toast('נוסף למלאי. יש עכשיו '+o.qty)})}
+  else if(S.k==='restore'){const s=S;await run(async()=>{const W=s.data.wines,D=s.data.drinks,rm=v==='replace'?[...wines.filter(w=>!W.some(x=>x.id===w.id)).map(w=>['wines',w.id]),...drinks.filter(d=>!D.some(x=>x.id===d.id)).map(d=>['drinks',d.id])]:[];
+   let i=0;const n=W.length+D.length+rm.length,p=()=>{if($('prog'))$('prog').textContent=`משחזר ${++i} מתוך ${n}. אל תסגור את הדף.`};
+   for(const w of W){p();await put('wines',w.id,w)}for(const d of D){p();await put('drinks',d.id,d)}for(const[c,id]of rm){p();await del(c,id)}
+   close();$('paste').value='';$('file').value='';setTab('stock');toast('השחזור הסתיים')})}
+}
+async function back(id,ret){const d=drinks.find(x=>x.id===id);if(!d)return;const w=wine(d.wineId);await del('drinks',id);if(ret&&w)try{await put('wines',w.id,{...w,qty:(w.qty||0)+1})}catch(e){await put('drinks',id,d).catch(()=>{});throw e}toast(ret?'הבקבוק חזר למלאי':'הרישום נמחק')}
+
+/* ---------- backup ---------- */
+const dump=()=>JSON.stringify({app:'wine-inventory',version:1,date:today(),wines,drinks},null,1);
+const stamp=()=>put('meta','app',{...meta,lastBackup:today()}).catch(()=>{});
+function parse(t){let j;try{j=JSON.parse(t)}catch{throw'הטקסט או הקובץ אינם גיבוי תקין.'}
+  if(j?.app!=='wine-inventory'||!Array.isArray(j.wines)||!Array.isArray(j.drinks))throw'זה לא גיבוי של האפליקציה הזאת.';
+  const good=x=>x&&typeof x==='object'&&typeof x.id==='string'&&/^[\w~:@+-]{1,100}$/.test(x.id);
+  if(![...j.wines,...j.drinks].every(good))throw'הגיבוי פגום ולכן לא שוחזר דבר.';
+  return{at:String(j.date||''),data:{wines:j.wines.map(w=>({...w,qty:Math.min(999,Math.max(0,Math.floor(+w.qty||0)))})),drinks:j.drinks.map(d=>({...d,wine:d.wine&&typeof d.wine==='object'?d.wine:{},ratings:(Array.isArray(d.ratings)?d.ratings:[]).filter(r=>r&&r.score>=1&&r.score<=10).map(r=>({who:String(r.who||'אורח'),score:+r.score}))}))}}}
+$('save').onclick=async()=>{if(!ready())return toast('הנתונים עוד לא נטענו.');const name='wine-backup-'+today()+'.json',f=new File([dump()],name,{type:'application/json'});
+  try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+    await stamp();toast('הגיבוי מוכן')}
+  catch(e){if(e?.name!=='AbortError'){console.error(e);toast('הקובץ לא נשמר. אפשר להעתיק כטקסט.')}}};
+$('copy').onclick=async()=>{if(!ready())return toast('הנתונים עוד לא נטענו.');try{await navigator.clipboard.writeText(dump());await stamp();toast('הועתק. הדבק אותו בפתק או במייל')}catch{toast('ההעתקה נחסמה. נסה להוריד קובץ')}};
+$('check').onclick=async()=>{if(!ready())return toast('הנתונים עוד לא נטענו.');try{const f=$('file').files[0],t=f?await f.text():$('paste').value.trim();if(!t)return toast('בחר קובץ או הדבק טקסט גיבוי');open({k:'restore',...parse(t)})}catch(e){toast(typeof e==='string'?e:'לא הצלחתי לקרוא את הקובץ')}};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab)setTab(d.tab);
+  else if(b.id==='add'||'add'in d)open({k:'form'});
+  else if(b.id==='pend'){$('hf').value='p';setTab('hist');render()}
+  else if(d.color){color=color===d.color?'':d.color;render()}
+  else if('close'in d)close();
+  else if(d.w)open({k:'wine',id:d.w});
+  else if(d.open)newDrink(d.open);
+  else if(d.buy)open({k:'buy',id:d.buy,day:today()});
+  else if(d.edit)open({k:'form',id:d.edit});
+  else if(d.other){const w={...wine(d.other)};for(const k of['vintage','qty','id','score','notes','from','to','price'])delete w[k];open({k:'form',pre:w})}
+  else if(d.d)editDrink(d.d);
+  else if(d.pc){S.color=S.color===d.pc?'':d.pc;for(const x of $('sheet').querySelectorAll('[data-pc]'))x.setAttribute('aria-pressed',x.dataset.pc===S.color)}
+  else if(d.me){S.me=S.me===+d.me?null:+d.me;for(const x of $('sheet').querySelectorAll('[data-me]'))x.setAttribute('aria-pressed',+x.dataset.me===S.me)}
+  else if('addg'in d||d.rmg){keepG();d.rmg?S.guests.splice(+d.rmg,1):S.guests.push({who:'',score:''});$('guests').parentNode.innerHTML=guests();if('addg'in d)$('g-n'+(S.guests.length-1)).focus()}
+  else if('ask'in d){$('ask').hidden=false;$('ask').scrollIntoView({block:'nearest'})}
+  else if('delw'in d){const id=S.id,w=wine(id);run(async()=>{await del('wines',id);close();toast('הכרטיס נמחק',()=>run(()=>put('wines',id,w)))})}
+  else if(d.deld){const id=S.id;run(async()=>{await back(id,d.deld==='back');close()})}
+});
+$('sheet').addEventListener('submit',e=>{e.preventDefault();submit(e.submitter?.value||'save')});
+$('sheet').addEventListener('input',e=>{if(S?.k==='form'&&['f-winery','f-name','f-nameEn'].includes(e.target.id))known()});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();if(!busy)close()});
+for(const i of['q','hq'])$(i).addEventListener('input',render);
+for(const i of['sort','hf'])$(i).addEventListener('change',render);
+
+/* ---------- start ---------- */
+function say(t){$('msg').textContent=t;$('msg').hidden=!t}
+function got(){render();if(ready())say('')}
+let subs=[],slow;
+function show(inn){$('login').hidden=inn;document.querySelector('main').hidden=!inn;document.querySelector('nav').hidden=!inn;$('rack').hidden=!inn;$('colors').hidden=!inn}
+function reset(){subs.forEach(f=>f());subs=[];clearTimeout(slow);wines=[];drinks=[];meta={};okW=okD=dead=false;db=null;color='';if($('sheet').open)close()}
+function begin(u){
+  reset();render();show(!!u);if(!u)return;
+  $('who').textContent='מחובר: '+u.email;setTab('stock');say('טוען את המלאי…');
+  slow=setTimeout(()=>{if(!ready()&&!dead)say('הנתונים עוד לא הגיעו. בדוק שיש אינטרנט.')},10000);
+  db=Cloud.db(u.uid);
+  const bad=e=>{console.error(e);dead=true;say(e?.code==='permission-denied'?'אין הרשאה לקרוא את הנתונים. צריך להגדיר את כללי ההרשאה ב-Firebase.':'החיבור לנתונים נותק. סגור ופתח את האפליקציה מחדש.')};
+  const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+  subs=[db.collection('wines').onSnapshot(s=>{wines=rows(s);if(!s.metadata.fromCache)okW=true;got()},bad),
+    db.collection('drinks').onSnapshot(s=>{drinks=rows(s);if(!s.metadata.fromCache)okD=true;got()},bad),
+    db.doc('meta/app').onSnapshot(s=>{meta=s.data()||{};render()},()=>{})];
+}
+const LE=e=>({'auth/invalid-credential':'המייל או הסיסמה שגויים.','auth/wrong-password':'המייל או הסיסמה שגויים.','auth/user-not-found':'המייל או הסיסמה שגויים.','auth/invalid-email':'כתובת המייל לא תקינה.','auth/too-many-requests':'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.','auth/network-request-failed':'אין חיבור לאינטרנט.'})[e?.code]||'הכניסה לא הצליחה ('+(e?.code||'שגיאה')+').';
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||$('lf').querySelector('.go');$('lerr').textContent='';b.disabled=true;try{await Cloud.login($('em').value.trim(),$('pw').value);$('pw').value=''}catch(x){$('lerr').textContent=LE(x)}finally{b.disabled=false}});
+$('forgot').onclick=async()=>{const m=$('em').value.trim();if(!m){$('lerr').textContent='כתוב קודם את המייל.';return}try{await Cloud.reset(m);$('lerr').textContent='אם המייל רשום, נשלח אליו קישור לאיפוס הסיסמה.'}catch(x){$('lerr').textContent=LE(x)}};
+$('out').onclick=()=>Cloud.logout().catch(()=>toast('היציאה לא הצליחה'));
+setTab('stock');render();
+if(!window.WINE_CONFIG||!window.Cloud){show(true);document.querySelector('nav').hidden=true;say('האפליקציה עוד לא מחוברת ל-Firebase.')}
+else{Cloud.init(window.WINE_CONFIG);document.querySelector('nav').hidden=true;Cloud.onUser(begin)}
+}
+</script>
+</body>
+</html>
