@@ -7,3 +7,5 @@ window.WINE_CONFIG = {
   messagingSenderId: "42579671363",
   appId: "1:42579671363:web:2a3cb893398d83981e17f6"
 };
+// מפתח ציבורי של reCAPTCHA (Fraud Defense), משותף לכל המשתמשים באתר.
+window.WINE_APPCHECK = "6LeQCFMuAAAAAD3FVyoCZ2FfHen3d87Ctrut7U_y";
