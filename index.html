@@ -33,7 +33,7 @@ button:disabled{opacity:.5}
 header{background:var(--band);color:#fff;padding-block:22px 18px}
 header .t{display:flex;justify-content:space-between;align-items:end;gap:12px}
 h1{font-size:34px}
-#total button{background:none;padding:0;text-align:end;color:#f6d3dd;line-height:1.35}#total b{color:#fff;font-size:18px}
+#total{color:#f6d3dd}
 #rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:18px}
 #rack>*{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:#350817;border:0;box-shadow:inset 0 3px 5px #0006}
 #rack button{background:radial-gradient(circle at 50% 50%,#0003 0 22%,transparent 23% 52%,#0002 53% 60%,transparent 61%),linear-gradient(145deg,#fff5,#0002),var(--c);box-shadow:0 2px 3px #0006}
@@ -82,7 +82,7 @@ h3.m{font-size:20px;margin:24px 0 4px}
 <h2 id="lh" style="font-size:28px">כניסה</h2>
 <div id="nmw" hidden><label for="nm">השם שלך</label><input id="nm" autocomplete="name" maxlength="60"></div>
 <div><label for="em">מייל</label><input id="em" type="email" dir="ltr" autocomplete="username" required></div>
-<div><label for="pw">סיסמה</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required></div>
+<div><label for="pw">סיסמה</label><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="pw" type="password" dir="ltr" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="pwh" required><button type="button" id="eye" aria-pressed="false" aria-label="הצגת הסיסמה">הצגה</button></div><p id="pwh" class="bad" role="status" style="margin:6px 0 0"></p></div>
 <p id="lerr" class="bad" role="alert" style="margin:0"></p>
 <button class="go">כניסה</button>
 <button type="button" id="forgot">שכחתי סיסמה</button>
@@ -348,12 +348,12 @@ const FL=k=>k==='wine'?WF:SF;
 
 /* ---------- views ---------- */
 const PAGES=['stock','pair','hist','more','value','shop','guide','friends','backup'],MAIN=['stock','pair','hist','more'];
-function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='pair')rPair();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='friends')rFriends();if(t==='more')rMore();scrollTo(0,0)}
+function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='friends')rFriends();if(t==='more')rMore();scrollTo(0,0)}
 const hay=w=>[w.winery,w.name,w.nameEn,w.vintage,w.grape,w.region,w.country,w.supplier,w.use,w.place,w.notes,w.barcode,w.style,w.cask,w.kind?kName(w):''].join(' ').toLowerCase();
 const fit=w=>color==='drink'?['now','late','past'].includes(stat(w)):gk(w)===color;
 function render(){
   const inS=wines.filter(w=>w.qty>0),n=inS.reduce((s,w)=>s+w.qty,0);
-  const tv=inS.reduce((s,w)=>s+eff(w)*(worth(w)||0),0);$('total').innerHTML=okW?`<button data-tab="value">${btl(n)}${tv?`<br><b>שווי ${money(tv)}</b>`:''}</button>`:'';
+  $('total').textContent=okW?btl(n):'';
   const ord=['red','white','rose','spark','orange','sweet','none',...KIND.map(k=>k[0])];
   const bot=[...inS].sort((a,b)=>ord.indexOf(gk(a))-ord.indexOf(gk(b))).flatMap(w=>Array(w.qty).fill(w));
   const max=96,sh=bot.slice(0,max),pad=Math.max(0,24-sh.length);
@@ -377,7 +377,7 @@ function render(){
   const so=$('sort').value,he=(a,b)=>String(a||'').localeCompare(String(b||''),'he');
   L=[...L].sort((a,b)=>so==='color'?ord.indexOf(gk(a))-ord.indexOf(gk(b))||he(a.winery,b.winery)||he(title(a),title(b)):so==='drink'?(zone(a).to||9999)-(zone(b).to||9999):so==='winery'?he(a.winery,b.winery)||he(a.name,b.name):so==='vintage'?(a.vintage||9999)-(b.vintage||9999):so==='price'?(worth(b)||0)-(worth(a)||0):so==='score'?(avg(b)||0)-(avg(a)||0):(b.created||0)-(a.created||0));
   let gc='';
-  $('list').innerHTML=!okW?'':L.length?L.map(w=>{const a=avg(w),c=gk(w);let h='';if(so==='color'&&c!==gc){gc=c;const G=L.filter(x=>gk(x)===c&&x.qty>0),q=G.reduce((s,x)=>s+x.qty,0),v=G.reduce((s,x)=>s+eff(x)*(worth(x)||0),0);h=`<h3 class="m">${glab(c)} <span class="s" style="font-family:Heebo,Arial">${q?btl(q):''}${v?' · '+money(v):''}</span></h3>`}return h+`<div class="row b"><button class="o" data-w="${esc(w.id)}"><span class="dot ${gk(w)}"></span><span><b>${esc(title(w))}</b><span class="s">${esc(sub(w))}</span>${worth(w)?`<br><span class="pr">${money(worth(w))}</span>${w.qty>1?` <span class="s">לבקבוק, סה״כ ${money(worth(w)*eff(w))}</span>`:''}${w.now&&w.price&&Math.round(w.now)!==Math.round(w.price)?` <span class="s">(נקנה ב־${money(w.price)})</span>`:''}`:''}<br>${a?` <span class="avg">${a}</span>`:''} ${isOpen(w)?`<span class="s">פתוח, נשאר: ${lvN(w.lvl)}</span><span class="lvl ${gk(w)}" style="--p:${+w.lvl}%"></span>`:''}${w.qty>0?tag(w)+(brief(w)?`<br><span class="s">${esc(brief(w))}</span>`:''):''}${clash(w)?' <span class="tag past">הצבע לא תואם לזן</span>':''}${(w.check||[]).length?' <span class="tag now">פרטים לבדיקה</span>':''}</span></button><div class="end">${w.qty>0?`<span class="q">${w.qty===1?'בקבוק אחד':w.qty+' בקבוקים'}</span><button data-open="${esc(w.id)}">${isOpen(w)?'טעמתי':'פתחתי'}</button>`:`<span class="s">נגמר</span><button data-buy="${esc(w.id)}">קניתי עוד</button>`}</div>${w.qty>0?extra(w):''}</div>`}).join(''):
+  $('list').innerHTML=!okW?'':L.length?L.map(w=>{const a=avg(w),c=gk(w);let h='';if(so==='color'&&c!==gc){gc=c;const G=L.filter(x=>gk(x)===c&&x.qty>0),q=G.reduce((s,x)=>s+x.qty,0),v=G.reduce((s,x)=>s+eff(x)*(worth(x)||0),0);h=`<h3 class="m">${glab(c)} <span class="s" style="font-family:Heebo,Arial">${q?btl(q):''}</span></h3>`}return h+`<div class="row b"><button class="o" data-w="${esc(w.id)}"><span class="dot ${gk(w)}"></span><span><b>${esc(title(w))}</b><span class="s">${esc(sub(w))}</span>${worth(w)?`<br><span class="pr">${money(worth(w))}</span>`:''}<br>${a?` <span class="avg">${a}</span>`:''} ${isOpen(w)?`<span class="s">פתוח, נשאר: ${lvN(w.lvl)}</span><span class="lvl ${gk(w)}" style="--p:${+w.lvl}%"></span>`:''}${w.qty>0?tag(w)+(brief(w)?`<br><span class="s">${esc(brief(w))}</span>`:''):''}${clash(w)?' <span class="tag past">הצבע לא תואם לזן</span>':''}${(w.check||[]).length?' <span class="tag now">פרטים לבדיקה</span>':''}</span></button><div class="end">${w.qty>0?`<span class="q">${w.qty===1?'בקבוק אחד':w.qty+' בקבוקים'}</span><button data-open="${esc(w.id)}">${isOpen(w)?'טעמתי':'פתחתי'}</button>`:`<span class="s">נגמר</span><button data-buy="${esc(w.id)}">קניתי עוד</button>`}</div>${w.qty>0?extra(w):''}</div>`}).join(''):
    wines.length?'<div class="empty"><h2>לא נמצא בקבוק מתאים</h2><p>אפשר לשנות את החיפוש או לבטל את הסינון.</p></div>':'<div class="empty"><h2>המתקן עוד ריק</h2><p>הוסף את הבקבוק הראשון, והוא יופיע במתקן בצבע שלו.</p><button class="go" data-add>הוספת בקבוק ראשון</button></div>';
   rv();
   const hq=$('hq').value.trim().toLowerCase();
@@ -784,7 +784,7 @@ function rGuide(){const G=window.GUIDE,V=$('v-guide');if(!G){V.innerHTML='<p>מ�
   <h3>משקאות אחרים</h3>${G.spirits.map(x=>`<details class="kn"><summary><span class="dot ${x.c}"></span><b>${x.t}</b></summary><p>${x.d}</p></details>`).join('')}`}
 
 /* more + friends */
-function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['value','שווי המלאי','סיכום, חיתוכים ומחירים'],['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['backup','הגדרות וגיבוי','זיהוי חכם, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>`}
+function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['value','שווי המלאי','סיכום, חיתוכים ומחירים'],['backup','הגדרות וגיבוי','זיהוי חכם, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>`}
 const waiting=()=>asks.filter(a=>!members.some(m=>m.id===a.id));
 const RULES=()=>`rules_version = '2';
 service cloud.firestore {
@@ -891,7 +891,7 @@ for(const i of['sort','hf'])$(i).addEventListener('change',render);
 /* ---------- start ---------- */
 function say(t){$('msg').textContent=t;$('msg').hidden=!t}
 let auto=false;
-function got(){render();if(!ready())return;say('');if(!auto){auto=true;setTimeout(()=>{if(db)(async()=>{const my=db;for(let i=0;i<8&&db===my&&needs().length;i++){const n=needs().length;await estimate(needs().map(w=>w.id),true);await new Promise(r=>setTimeout(r,500));if(needs().length>=n)break}if(db===my)appraise(needP().map(w=>w.id),true)})()},3000)}}
+function got(){render();if(!ready())return;say('');if(!auto){auto=true;setTimeout(()=>{if(db)(async()=>{const my=db;for(let i=0;i<8&&db===my&&needs().length;i++){const n=needs().length;await estimate(needs().map(w=>w.id),true);await new Promise(r=>setTimeout(r,500));if(needs().length>=n)break}})()},3000)}}
 let subs=[],slow;
 function show(inn){$('wait').hidden=true;$('login').hidden=inn;document.querySelector('main').hidden=!inn;document.querySelector('nav').hidden=!inn;$('rack').hidden=!inn;$('colors').hidden=!inn}
 function reset(){asks=[];members=[];shop=[];frErr=false;pairR=null;dishR=null;buyR=null;subs.forEach(f=>f());subs=[];clearTimeout(slow);wines=[];drinks=[];meta={};okW=okD=dead=false;db=null;color='';ready2=null;AIK={};auto=false;$('key').value='';$('keyst').textContent=$('keydt').textContent='';if($('sheet').open)close()}
@@ -927,10 +927,13 @@ function enter(u,keep){
 }
 const LE=e=>({'auth/invalid-credential':'המייל או הסיסמה שגויים.','auth/wrong-password':'המייל או הסיסמה שגויים.','auth/user-not-found':'המייל או הסיסמה שגויים.','auth/email-already-in-use':'המייל הזה כבר רשום. עבור לכניסה, או לחץ שם על שכחתי סיסמה.','auth/weak-password':'הסיסמה חלשה מדי.','auth/operation-not-allowed':'ההרשמה סגורה כרגע. פנה למנהל האתר.','auth/admin-restricted-operation':'ההרשמה סגורה כרגע. פנה למנהל האתר.','auth/invalid-email':'כתובת המייל לא תקינה.','auth/too-many-requests':'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.','auth/network-request-failed':'אין חיבור לאינטרנט.'})[e?.code]||'הכניסה לא הצליחה ('+(e?.code||'שגיאה')+').';
 let joining=false;
+const HEB=/[\u0590-\u05ff]/,peek=on=>{$('pw').type=on?'text':'password';$('eye').textContent=on?'הסתרה':'הצגה';$('eye').setAttribute('aria-pressed',on);$('eye').setAttribute('aria-label',on?'הסתרת הסיסמה':'הצגת הסיסמה')};
+$('eye').onclick=()=>{peek($('pw').type==='password');$('pw').focus()};
+$('pw').addEventListener('input',()=>{$('pwh').textContent=HEB.test($('pw').value)?'המקלדת בעברית. כדאי להחליף לאנגלית.':''});
 $('join').onclick=()=>{joining=!joining;$('nmw').hidden=!joining;$('forgot').hidden=joining;$('lh').textContent=joining?'הרשמה':'כניסה';$('lf').querySelector('.go').textContent=joining?'הרשמה':'כניסה';$('join').textContent=joining?'כבר יש לי חשבון. לכניסה':'עוד אין לי חשבון. להרשמה';$('pw').autocomplete=joining?'new-password':'current-password';$('lerr').textContent=''};
 $('lf').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||$('lf').querySelector('.go'),m=$('em').value.trim();$('lerr').textContent='';
-  if(joining){if(!$('nm').value.trim())return $('lerr').textContent='כתוב את השם שלך, כדי שמנהל האתר יזהה אותך.';if($('pw').value.length<8)return $('lerr').textContent='בחר סיסמה באורך 8 תווים לפחות.'}
-  b.disabled=true;try{await(joining?Cloud.signup:Cloud.login)(m,$('pw').value);$('pw').value=''}catch(x){$('lerr').textContent=LE(x)}finally{b.disabled=false}});
+  if(joining){if(!$('nm').value.trim())return $('lerr').textContent='כתוב את השם שלך, כדי שמנהל האתר יזהה אותך.';if(HEB.test($('pw').value))return $('lerr').textContent='הסיסמה מכילה אותיות בעברית. החלף את המקלדת לאנגלית ובחר סיסמה מחדש.';if($('pw').value.length<8)return $('lerr').textContent='בחר סיסמה באורך 8 תווים לפחות.'}
+  b.disabled=true;peek(false);try{await(joining?Cloud.signup:Cloud.login)(m,$('pw').value);$('pw').value='';$('pwh').textContent=''}catch(x){$('lerr').textContent=LE(x)}finally{b.disabled=false}});
 $('forgot').onclick=async()=>{const m=$('em').value.trim();if(!m){$('lerr').textContent='כתוב קודם את המייל.';return}try{await Cloud.reset(m);$('lerr').textContent='אם המייל רשום, נשלח אליו קישור לאיפוס הסיסמה.'}catch(x){$('lerr').textContent=LE(x)}};
 $('out2').onclick=()=>Cloud.logout().catch(()=>{});
 $('out').onclick=()=>Cloud.logout().catch(()=>toast('היציאה לא הצליחה'));
