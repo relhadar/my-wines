@@ -9,3 +9,5 @@ window.WINE_CONFIG = {
 };
 // מפתח ציבורי של reCAPTCHA (Fraud Defense), משותף לכל המשתמשים באתר.
 window.WINE_APPCHECK = "6LeQCFMuAAAAAD3FVyoCZ2FfHen3d87Ctrut7U_y";
+// מזהה מנהל האתר, שמאשר חברים חדשים.
+window.WINE_OWNER = "7rs2PndNXXWd5WtyE6eEUpeEdR02";
