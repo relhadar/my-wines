@@ -35,7 +35,7 @@ button:disabled{opacity:.5}
 header{padding-block:calc(18px + env(safe-area-inset-top,0px)) 2px}
 header .t{display:flex;justify-content:space-between;align-items:end;gap:12px}
 h1{font-size:34px}
-#total{color:var(--soft)}
+#total{color:var(--soft)}#home{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}#home:focus-visible{outline:3px solid var(--wt);outline-offset:4px;border-radius:6px}#colors button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #rack{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;margin-top:14px;background:var(--panel)}#rack i{min-width:5px;background:var(--c)}#rack .off{opacity:.25}
 .red{--c:#c4294f}.white{--c:#f2df80}.rose{--c:#ff9fb0}.spark{--c:#dfeab4}.orange{--c:#ee8636}.sweet{--c:#bf851c}.none{--c:#a98f98}.whisky{--c:#cf7d22}.gin{--c:#8fd0dd}.rum{--c:#a4562b}.tequila{--c:#9cc46c}.liqueur{--c:#a56bd0}.other{--c:#bdb6b0}
 .dot:is(.whisky,.gin,.rum,.tequila,.liqueur,.other){border-radius:4px}
@@ -45,7 +45,7 @@ h1{font-size:34px}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 0 0 1px #0003}
 </style>
 <header><div class="w">
-<div class="t"><h1>MyCellar</h1><div id="total"></div></div>
+<div class="t"><h1><button id="home" type="button" aria-label="MyCellar, חזרה לעמוד הראשי">MyCellar</button></h1><div id="total"></div></div>
 <div id="rack" aria-hidden="true"></div>
 <div class="chips" id="colors"></div>
 </div></header>
@@ -54,10 +54,7 @@ h1{font-size:34px}
 #opened{margin-top:16px;background:light-dark(#eaf4f6,#12303a);border-radius:14px;padding:12px 14px}#opened h2{font-size:21px;margin-bottom:4px}#opened .row{border-color:light-dark(#c9e0e6,#28505c)}#opened .row:last-child{border:0;padding-bottom:2px}#opened .row button:last-child{background:var(--bg)}#opened .over .s{color:light-dark(#b00020,#ff9a9a);font-weight:500}
 #msg{background:var(--panel);padding:12px 16px;border-radius:12px;margin-top:16px}
 .al{width:100%;margin-top:10px;text-align:start;background:light-dark(#fbe9ed,#43192a);font-weight:500}
-#picks{margin-top:20px}.phd{display:flex;justify-content:space-between;align-items:center;gap:10px}.phd h2{font-size:22px}#alert{background:none;color:var(--wt);font-weight:500;padding:4px 0;font-size:15px}
-#pk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:6px -16px 0;padding:2px 16px 12px;scrollbar-width:none}#pk::-webkit-scrollbar{display:none}
-#pk button{flex:0 0 min(158px,42vw);scroll-snap-align:start;scroll-margin-inline:16px;padding:0;overflow:hidden;text-align:start;border-radius:18px;box-shadow:0 1px 2px #22121a14,0 6px 16px #22121a14;display:flex;flex-direction:column}#pk .im{height:146px;width:100%}#pk b{padding:9px 12px 0;line-height:1.25}#pk .s{padding:2px 12px 12px;font-size:14px;line-height:1.35}
-@media(min-width:700px){#pk button{flex:1 1 0;max-width:290px}#pk .im{height:180px}}
+#pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}#pk button{padding:0;overflow:hidden;text-align:start;border-radius:18px;box-shadow:0 1px 2px #22121a14,0 6px 16px #22121a14;display:flex;flex-direction:column;min-width:0}#pk .im{height:146px;width:100%}#pk b{padding:9px 12px 0;line-height:1.25;overflow-wrap:anywhere}#pk .s{padding:2px 12px 12px;font-size:14px;line-height:1.35}
 .im{background:var(--ph);position:relative;overflow:hidden;display:block}.im>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{display:inline-block;border-radius:8px;padding:0 8px;font-size:14px;font-weight:500;background:var(--panel)}.tag.in,.tag.wait{background:none;padding:0}.tag.in{color:var(--okc)}.tag.wait{color:var(--soft)}.now{background:light-dark(#fff0cf,#f2cf6b);color:light-dark(#7a4300,#2b1c00)}.late{background:light-dark(#ffe1cd,#f0a06a);color:light-dark(#7a2e00,#2b1200)}.past{background:light-dark(#fbdde3,#8c2a44);color:light-dark(#8c1738,#fff)}.why{background:var(--panel);border-radius:14px;padding:14px;margin-top:14px}.why p{margin:6px 0 0}.why button{background:var(--bg);margin-top:10px}
 .bar{display:flex;gap:8px;margin-block:16px 4px}
@@ -99,7 +96,6 @@ h3.m{font-size:20px;margin:24px 0 4px}
 <div id="msg" role="status">טוען את המלאי…</div>
 <section id="v-stock">
 <div id="opened" hidden></div><div id="stn" class="known" style="margin-top:12px" hidden>מנהל האתר יראה כמה בקבוקים יש לך ומתי נכנסת לאחרונה. הוא לא יראה באפליקציה את הבקבוקים עצמם.<br><button id="stok">הבנתי</button></div><button id="asks" class="al" data-tab="friends" hidden></button><button id="odd" class="al" hidden></button><button id="pend" class="al" hidden></button><button id="est" class="al" hidden></button>
-<div id="picks" hidden><div class="phd"><h2>מומלץ להערב</h2><button id="alert"></button></div><div id="pk"></div></div>
 <div class="bar"><input id="q" type="search" placeholder="חיפוש שם, יקב, זן או סוג" aria-label="חיפוש"><select id="sort" aria-label="מיון"><option value="color">לפי סוג</option><option value="new">נוספו לאחרונה</option><option value="drink">לשתות קודם</option><option value="winery">לפי יצרן</option><option value="vintage">לפי בציר</option><option value="price">לפי מחיר</option><option value="score">לפי ציון</option></select></div>
 <div id="list"></div>
 </section>
@@ -115,7 +111,7 @@ h3.m{font-size:20px;margin:24px 0 4px}
 </style>
 <section id="v-value" hidden></section>
 <style>
-#v-trends h2,#v-pair h2,#v-shop h2,#v-guide h2,#v-friends h2,#v-more h2{font-size:28px;margin:22px 0 6px}#v-trends h3,#v-pair h3,#v-shop h3,#v-guide h3,#v-friends h3{font-size:21px;margin:26px 0 8px}
+#v-best h2,#v-hist h2,#v-trends h2,#v-pair h2,#v-shop h2,#v-guide h2,#v-friends h2,#v-more h2{font-size:28px;margin:22px 0 6px}#v-trends h3,#v-pair h3,#v-shop h3,#v-guide h3,#v-friends h3{font-size:21px;margin:26px 0 8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.seg [aria-pressed=true]{background:var(--wine);color:var(--on);font-weight:700}
 .res{background:var(--panel);border-radius:14px;padding:14px;margin-top:12px}.res p{margin:6px 0 0}.res .act{margin-top:12px}.res h4{margin:0;font-size:18px}
 .menu{display:grid;gap:8px;margin-top:14px}.menu button{text-align:start;padding:14px 16px;display:grid;gap:2px}.menu b{font-size:18px}
@@ -126,18 +122,20 @@ pre.rules{direction:ltr;text-align:left;overflow:auto;background:var(--panel);bo
 </style>
 <button id="backb" data-tab="more" style="margin-top:14px" hidden>חזרה</button>
 <section id="v-pair" hidden></section><section id="v-more" hidden></section><section id="v-shop" hidden></section><section id="v-guide" hidden></section><section id="v-trends" hidden></section><section id="v-friends" hidden></section>
+<section id="v-best" hidden><h2>מומלץ לפתוח</h2><p class="s">לפי חלון השתייה והציונים שנתתם. ההמלצות מתחלפות מיום ליום.</p><div id="pk"></div><button id="alert" class="al" hidden></button></section>
 <section id="v-hist" hidden>
+<h2>היסטוריה</h2>
 <div class="bar"><input id="hq" type="search" placeholder="חיפוש בהיסטוריה" aria-label="חיפוש בהיסטוריה"><select id="hf" aria-label="סינון"><option value="">הכול</option><option value="p">ממתין לדירוג</option></select></div>
 <div id="hist"></div>
 </section>
 <section id="v-backup" hidden>
 <h2>מראה</h2>
 <div class="seg" id="theme" style="grid-template-columns:repeat(3,1fr);max-width:480px"><button data-th="light">בהיר</button><button data-th="dark">כהה</button><button data-th="auto">לפי המכשיר</button></div>
-<h2>זיהוי חכם</h2>
+<div id="keyw"><h2>זיהוי חכם</h2>
 <p id="aist"></p>
 <label for="key">מפתח reCAPTCHA</label><input id="key" dir="ltr" autocomplete="off" spellcheck="false">
 <button id="keys">שמירה ובדיקה</button>
-<p id="keyst" role="status" style="font-weight:700;margin:8px 0 0"></p><p id="keydt" dir="ltr" class="s" style="overflow-wrap:anywhere;user-select:all;margin:4px 0 0"></p>
+<p id="keyst" role="status" style="font-weight:700;margin:8px 0 0"></p><p id="keydt" dir="ltr" class="s" style="overflow-wrap:anywhere;user-select:all;margin:4px 0 0"></p></div>
 <h2>סוגי משקה</h2>
 <p>בודק את כל הכרטיסים שרשומים כיין ומאתר ויסקי, ג׳ין ומשקאות אחרים שסווגו לא נכון. שום דבר לא משתנה בלי אישור שלך.</p>
 <button id="kinds">בדיקת סוגי המשקה</button>
@@ -197,9 +195,9 @@ a{color:var(--wt)}.lk{display:inline-flex;align-items:center;min-height:44px;pad
 </style>
 <nav><div class="w">
 <button id="n-stock" data-tab="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>מלאי</button>
-<button id="n-pair" data-tab="pair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0ZM12 14v7M8 21h8"/></svg>מה לשתות</button>
+<button id="n-pair" data-tab="pair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0ZM12 14v7M8 21h8"/></svg>עם האוכל</button>
 <button id="add" class="go" aria-label="הוספת בקבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-width="2.2"/></svg></button>
-<button id="n-hist" data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>היסטוריה</button>
+<button id="n-best" data-tab="best"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/></svg>מומלץ</button>
 <button id="n-more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>עוד</button>
 </div></nav>
 <dialog id="sheet"></dialog>
@@ -209,10 +207,10 @@ a{color:var(--wt)}.lk{display:inline-flex;align-items:center;min-height:44px;pad
 <div id="toast" role="status" hidden></div>
 <div id="lists" hidden></div>
 
-<script src="config.js?v=22"></script>
-<script src="guide.js?v=22"></script>
-<script src="catalog.js?v=22"></script>
-<script src="cloud.js?v=22"></script>
+<script src="config.js?v=24"></script>
+<script src="guide.js?v=24"></script>
+<script src="catalog.js?v=24"></script>
+<script src="cloud.js?v=24"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -359,10 +357,10 @@ async function thumbOf(u){const i=new Image();i.src=u;await i.decode();const W=1
 function sharpen(L){for(const w of L){if(!w.th||PH[w.id]!==undefined||!db)continue;PH[w.id]='';const my=db;db.doc('photos/'+w.id).get().then(p=>{if(db!==my||!okImg(p?.img))return;PH[w.id]=p.img;for(const e of document.querySelectorAll('#pk [data-pid]'))if(e.dataset.pid===w.id)e.innerHTML=pic(w,p.img)}).catch(()=>{})}}
 // Once per account: make thumbnails for photos saved before the list showed them
 async function backfill(){if(!db||meta.thumbs||!wines.length)return;const my=db;try{const P=await lim(db.collection('photos').list());for(const p of P){if(db!==my)return;const w=wine(p.id);if(!w||w.th||!okImg(p.img))continue;const th=await thumbOf(p.img).catch(()=>'');if(th&&db===my&&wine(p.id))await put('wines',p.id,{...wine(p.id),th})}if(db===my)await put('meta','app',{...meta,thumbs:1})}catch(e){console.error(e)}}
-/* three bottles for tonight: what should be drunk soon, what was liked, different kinds, changing daily */
+/* a few bottles worth opening: what should be drunk soon, what was liked, different kinds, changing daily */
 const day1=x=>{let h=7;for(const c of x+today())h=(h*31+c.charCodeAt(0))%9973;return h/9973};
-function picks(I){const R={late:5,now:4,past:3,in:2};const L=I.filter(w=>isW(w)&&w.use!=='בישול'&&R[stat(w)]&&!(avg(w)&&avg(w)<5)).map(w=>[w,R[stat(w)]+(avg(w)?(avg(w)-6)*.4:0)+day1(w.id)*1.8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  const O=[];for(const w of L)if(O.length<3&&!O.some(x=>gk(x)===gk(w)))O.push(w);for(const w of L)if(O.length<3&&!O.includes(w))O.push(w);return O}
+function picks(I,N=6){const R={late:5,now:4,past:3,in:2};const L=I.filter(w=>isW(w)&&w.use!=='בישול'&&R[stat(w)]&&!(avg(w)&&avg(w)<5)).map(w=>[w,R[stat(w)]+(avg(w)?(avg(w)-6)*.4:0)+day1(w.id)*1.8]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const O=[];for(const w of L)if(O.length<N&&!O.some(x=>gk(x)===gk(w)))O.push(w);for(const w of L)if(O.length<N&&!O.includes(w))O.push(w);return O}
 const whyNow=w=>{const z=zone(w),k=stat(w),a=avg(w);return[w.vintage,k==='late'?'לא כדאי לדחות':k==='past'?'עבר זמנו, לטעום קודם':a>=8?'אהבתם: '+a:k==='now'?(z.to===YR()?'השנה האחרונה בחלון':'עדיף עד סוף '+z.to):'בשל לשתייה'].filter(Boolean).join(' · ')};
 const brief=w0=>{
   if(!isW(w0)){if(isOpen(w0))return'';const m=after(w0).s;return/שמנת|קרם(?! דה)|baileys|בייליס|amarula|אמרולה/i.test([w0.style,w0.name,w0.nameEn,w0.winery].join(' '))?'מכיל שמנת: בדוק את התאריך שעל הבקבוק':/ורמוט|vermouth/i.test([w0.style,w0.name,w0.nameEn].join(' '))?'מבוסס יין: עדיף לא לשמור שנים':'בקבוק סגור נשמר שנים'}
@@ -392,19 +390,25 @@ function catOf(w){ // the listed product a card means, or null. Maker and every 
     if(p.color&&w.color&&isW(w)&&p.color!==w.color)continue;
     const sc=1+Math.max(...ok.map(n=>n.join('').length));if(sc>bs){bs=sc;best=p}}
   return best}
-function suggest(q){const T=plainN(q).split(' ').filter(Boolean);if(!T.length||T.join('').length<2)return[];
-  return CAT.map((p,i)=>{let sc=0;for(const t of T){const j=p.hay.indexOf(' '+t);if(j<0)return null;sc+=p.hay.includes(' '+t+' ')||p.hay.endsWith(' '+t)?2:1}return[p,sc,i]}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,8).map(x=>x[0])}
+function suggest(q,kind){const T=plainN(q).split(' ').filter(Boolean);if(!T.length||T.join('').length<2)return[];
+  return CAT.map((p,i)=>{if(kind&&p.m.kind!==kind)return null;let sc=0;for(const t of T){const j=p.hay.indexOf(' '+t);if(j<0)return null;sc+=p.hay.includes(' '+t+' ')||p.hay.endsWith(' '+t)?2:1}return[p,sc,i]}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,8).map(x=>x[0])}
 const pName=p=>p.m.keys.some(k=>k&&plainN(p.he).startsWith(k))?p.he:p.m.he+' '+p.he;
-function showSug(id){const e=$('sug');if(!e)return;const L=S?.k==='form'?suggest([val('f-winery'),val('f-name'),val('f-nameEn')].join(' ')):[];
-  if(!L.length){e.hidden=true;return}$('d-'+id)?.append(e);e.hidden=false;e.innerHTML=L.map(p=>`<button type="button" data-cat="${esc(p.id)}"><b>${esc(pName(p))}</b><span class="s">${esc(p.m.en+', '+p.en)}</span></button>`).join('')+'<p class="s">לא ברשימה? פשוט המשך להקליד.</p>'}
+function showSug(id){const e=$('sug');if(!e)return;const q=S?.k==='form'?[val('f-winery'),val('f-name'),val('f-nameEn')].join(' '):'',L=q?suggest(q,S.kind):[];
+  // only the chosen kind is listed. If the kind is still the default and nothing fits, offer to switch
+  if(!L.length){const o=q&&!S.kindSet?suggest(q)[0]:null;if(!o){e.hidden=true;return}$('d-'+id)?.append(e);e.hidden=false;const k=o.m.kind,n=kName({kind:k});
+    e.innerHTML=`<button type="button" data-sk="${k}" data-sf="${esc(id)}"><b>${k==='other'?'נראה שזה משקה אחר, לא יין':'נראה שזה '+n+', לא יין'}</b><span class="s">לחיצה תשנה את סוג המשקה ותציג את ההתאמות</span></button>`;return}$('d-'+id)?.append(e);e.hidden=false;e.innerHTML=L.map(p=>`<button type="button" data-cat="${esc(p.id)}"><b>${esc(pName(p))}</b><span class="s">${esc(p.m.en+', '+p.en)}</span></button>`).join('')+'<p class="s">לא ברשימה? פשוט המשך להקליד.</p>'}
 function useCat(id){const p=CATI[id];if(!p||S?.k!=='form')return;S.vals={...S.vals,...vals()};const v=S.vals,set=(k,x)=>{v['f-'+k]=x||''};
   set('winery',p.m.he);set('name',p.he);set('nameEn',p.en);if(p.m.region)set('region',p.m.region);if(p.m.country)set('country',p.m.country);if(p.m.kind==='wine'){if(p.grape)set('grape',p.grape);if(p.color)S.color=p.color}else set('age',p.age?String(p.age):'');
   S.kind=p.m.kind;S.kindSet=true;S.auto=false;S.off=false;S.check=S.check.filter(x=>x==='vintage'||x==='abv'||x==='vol');S.cap='נבחר מהרשימה. נשאר להוסיף '+(p.m.kind==='wine'?'בציר, כמות ומחיר.':'כמות ומחיר.');S.more=true;const y=$('sheet').scrollTop;draw();$('sheet').scrollTop=y}
 /* ---------- views ---------- */
-const PAGES=['stock','pair','hist','more','value','shop','guide','trends','friends','backup'],MAIN=['stock','pair','hist','more'];
-function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='trends')rTrends();if(t==='friends')rFriends();if(t==='more')rMore();scrollTo(0,0)}
+const PAGES=['stock','pair','best','hist','more','value','shop','guide','trends','friends','backup'],MAIN=['stock','pair','best','more'];
+function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='best')rBest();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='trends')rTrends();if(t==='friends')rFriends();if(t==='more')rMore();scrollTo(0,0)}
 const hay=w=>[w.winery,w.name,w.nameEn,w.vintage,w.grape,w.region,w.country,w.supplier,w.use,w.place,w.notes,w.barcode,w.style,w.cask,w.kind?kName(w):''].join(' ').toLowerCase();
 const fit=w=>color==='drink'?['now','late','past'].includes(stat(w)):gk(w)===color;
+function rBest(){const I=wines.filter(w=>w.qty>0),pk=picks(I),dq=I.filter(w=>['now','late','past'].includes(stat(w))).reduce((s,w)=>s+w.qty,0);
+  $('alert').hidden=!dq;$('alert').textContent=dq===1?'בקבוק אחד לשתות בקרוב. להצגה במלאי':dq+' בקבוקים לשתות בקרוב. להצגה במלאי';
+  $('pk').innerHTML=!okW?'':pk.map(w=>`<button data-w="${esc(w.id)}"><span class="im" data-pid="${esc(w.id)}">${pic(w,PH[w.id])}</span><b>${esc(title(w))}</b><span class="s">${esc(whyNow(w))}</span></button>`).join('')||'<p style="grid-column:1/-1">כרגע אין יין שבשל לפתיחה. כשיהיה, הוא יופיע כאן.</p>';sharpen(pk)}
+function goHome(){if(!me)return;color='';$('q').value='';if($('sort').value==='drink')$('sort').value='color';setTab('stock');render()}
 function render(){
   const inS=wines.filter(w=>w.qty>0),n=inS.reduce((s,w)=>s+w.qty,0);
   $('total').textContent=okW?btl(n):'';
@@ -414,8 +418,7 @@ function render(){
   const dn=inS.filter(w=>['now','late','past'].includes(stat(w)));if(dn.length)cs.push(['drink','לשתות בקרוב',dn.reduce((s,w)=>s+w.qty,0)]);
   $('rack').innerHTML=ord.map(k=>[k,inS.filter(w=>gk(w)===k).reduce((s,w)=>s+w.qty,0)]).filter(x=>x[1]).map(([k,c])=>`<i class="${k} ${color&&color!=='gone'&&color!=='drink'&&color!==k?'off':''}" style="flex:${c}"></i>`).join('');
   if(gone)cs.push(['gone','נגמרו',gone]);
-  const dq=dn.reduce((s,w)=>s+w.qty,0),pk=picks(inS);$('picks').hidden=!okW||!!color||!!$('q').value.trim()||!(pk.length||dq);$('alert').hidden=!dq;$('alert').textContent=dq===1?'אחד לשתות בקרוב':'כל ה־'+dq+' לשתות בקרוב';
-  $('pk').innerHTML=pk.map(w=>`<button data-w="${esc(w.id)}"><span class="im" data-pid="${esc(w.id)}">${pic(w,PH[w.id])}</span><b>${esc(title(w))}</b><span class="s">${esc(whyNow(w))}</span></button>`).join('');sharpen(pk);
+  if(tab==='best')rBest();
   $('stn').hidden=!(OWNER&&!isOwner&&me&&ready()&&metaIn&&!meta.statOk);
   const nq=waiting().length;$('asks').hidden=!nq;$('asks').textContent=nq===1?'חבר אחד מבקש להצטרף':nq+' חברים מבקשים להצטרף';
   const od=odd().length;$('odd').hidden=!od;$('odd').textContent=od===1?'בקבוק אחד רשום כיין, אבל נראה כמו משקה אחר. לבדיקה ותיקון':od+' בקבוקים רשומים כיין, אבל נראים כמו משקה אחר. לבדיקה ותיקון';
@@ -474,7 +477,7 @@ function draw(){
   if(k==='form'){const w=S.id?wine(S.id)||{}:S.pre||{};S.color??=w.color||'';S.check??=[...(w.check||[])];if(S.id)loadPhoto(S.id);
    S.kind??=isW(w)?'wine':w.kind;const wn=S.kind==='wine';if(!wn)S.color='';
    h=top_(S.id?'עריכה':'בקבוק חדש')+`<div style="margin-bottom:12px"><label for="f-kind">סוג משקה</label><select id="f-kind"><option value="wine">יין</option>${KIND.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select></div><div class="cap">${S.photo?`<img class="lab" src="${esc(S.photo)}" alt="תמונת התווית">`:''}<label class="btn ${S.id?'':'go'}">${S.photo?'צילום מחדש':'צילום תווית'}<input id="labf" type="file" accept="image/*"></label><button type="button" data-scan>סריקת ברקוד</button>${S.photo&&!S.big&&K()?'<button type="button" data-again>קריאת התווית מהתמונה השמורה</button>':''}<p id="capst" class="s" role="status">${esc(S.cap||'')}</p>${S.dt?`<button type="button" data-again>ניסיון חוזר עם אותה תמונה</button><p class="s" dir="ltr" style="font-size:13px;overflow-wrap:anywhere;user-select:all">${esc(S.dt)}</p>`:''}</div><div class="g">
-   ${F('winery',wn?'יקב':'מזקקה או מותג',w.winery,'list="l-winery"','f')}${F('name',wn?'שם היין':'שם המשקה',w.name,'','f')}${F('nameEn','שם באנגלית',w.nameEn,'dir="ltr"','f')}
+   ${F('winery',wn?'יקב':'מזקקה או מותג',w.winery,`list="l-mk"`,'f')}<datalist id="l-mk">${[...new Set([...wines.filter(x=>(isW(x)?'wine':x.kind)===S.kind).map(x=>x.winery).filter(Boolean),...(wn?SUG.winery||[]:[]),...MAKER.filter(m=>m.kind===S.kind).map(m=>m.he)])].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>${F('name',wn?'שם היין':'שם המשקה',w.name,'','f')}${F('nameEn','שם באנגלית',w.nameEn,'dir="ltr"','f')}
    <div id="sug" class="f" hidden></div><div class="f" id="known"></div>
    ${wn?`<fieldset id="d-color" class="f"><legend>צבע${flag('color')?' (לבדיקה)':''}</legend><div class="pick">${COL.map(c=>`<button type="button" data-pc="${c[0]}" aria-pressed="${S.color===c[0]}"><span class="dot ${c[0]}"></span>${c[1]}</button>`).join('')}</div>${okB('color')}<p id="colst" class="s" role="status" style="margin:6px 0 0"></p></fieldset>`:`<div id="d-style" class="f ${flag('style')?'chk':''}"><label for="f-style">סגנון</label><input id="f-style" value="${esc(w.style)}" list="l-style" autocomplete="off"><datalist id="l-style">${(STY[S.kind]||[]).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${okB('style')}</div>`}
    ${wn?F('vintage','בציר',w.vintage,'inputmode="numeric" placeholder="שנה"'):F('age','גיל, בשנים',w.age,'inputmode="numeric" placeholder="אם מצוין"')+F('abv','אחוז אלכוהול',w.abv,'inputmode="decimal"')+F('vol','נפח (מ״ל)',w.vol,'inputmode="numeric" placeholder="700"')}${F('qty','כמות בקבוקים',S.id?w.qty??0:1,'inputmode="numeric"')}
@@ -785,7 +788,7 @@ async function busy3(k,f,page){if(ai3)return;if(!ready())return toast('הנתו�
 function rPair(){
   const V=$('v-pair'),I=inv();if(!I.length){V.innerHTML='<div class="empty"><h2>עוד אין ממה לבחור</h2><p>אחרי שתוסיף בקבוקים, אמליץ כאן מה לפתוח עם האוכל.</p></div>';return}
   const cur=$('fd')?.value;if(cur!==undefined&&!ai3)food=cur;
-  V.innerHTML=`<h2>מה לשתות</h2><div class="seg"><button data-pm="food" aria-pressed="${pm==='food'}">יש אוכל, מה לפתוח?</button><button data-pm="wine" aria-pressed="${pm==='wine'}">יש יין, מה לבשל?</button></div>
+  V.innerHTML=`<h2>עם האוכל</h2><div class="seg"><button data-pm="food" aria-pressed="${pm==='food'}">יש אוכל, מה לפתוח?</button><button data-pm="wine" aria-pressed="${pm==='wine'}">יש יין, מה לבשל?</button></div>
   ${pm==='food'?`<form id="pf"><label for="fd">מה אוכלים?</label><textarea id="fd" rows="2" placeholder="למשל: שניצל, פירה וסלט. אפשר גם להכתיב עם המיקרופון במקלדת">${esc(food)}</textarea>
    <div class="pick" style="margin:10px 0">${FOOD.map(f=>`<button type="button" data-fd="${f}">${f}</button>`).join('')}</div>
    <button class="go" style="width:100%" ${ai3?'disabled':''}>${ai3==='pair'?'בוחר מהמלאי שלך…':'מה לפתוח?'}</button></form>`
@@ -841,7 +844,7 @@ function rGuide(){const G=window.GUIDE,V=$('v-guide');if(!G){V.innerHTML='<p>מ�
   <h3>משקאות אחרים</h3>${G.spirits.map(x=>`<details class="kn"><summary><span class="dot ${x.c}"></span><b>${x.t}</b></summary><p>${x.d}</p></details>`).join('')}`}
 
 /* more + friends */
-function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(OWNER?[['trends','מגמות','מה נפוץ אצל משתמשים אחרים']]:[]),...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['value','שווי המלאי','סיכום, חיתוכים ומחירים'],['backup','הגדרות וגיבוי','זיהוי חכם, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>`}
+function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['hist','היסטוריה','מה נפתח, ציונים והערות'],['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(OWNER?[['trends','מגמות','מה נפוץ אצל משתמשים אחרים']]:[]),...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['value','שווי המלאי','סיכום, חיתוכים ומחירים'],['backup','הגדרות וגיבוי',(OWNER&&!isOwner?'':'זיהוי חכם, ')+'מראה, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>`}
 const waiting=()=>asks.filter(a=>!members.some(m=>m.id===a.id));
 const RULES=()=>`rules_version = '2';
 service cloud.firestore {
@@ -909,6 +912,12 @@ let rmA='';
 const rootDo=(f,t)=>run(async()=>{await lim(f(Cloud.root()));toast(t)});
 
 /* ---------- events ---------- */
+/* a long press on any colour chip shows the whole list again; the tap that follows it is ignored */
+let lpT=0,lpH=0,lpX=0,lpY=0,lpOn=false;
+{const C=$('colors'),off=()=>{clearTimeout(lpH);if(lpOn){lpOn=false;lpT=Date.now()+400}};
+C.addEventListener('pointerdown',e=>{lpT=0;if(!e.target.closest('[data-color]')||!color)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpH);lpH=setTimeout(()=>{lpOn=true;lpT=Infinity;color='';render()},500)});
+addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-lpX,e.clientY-lpY)>10)clearTimeout(lpH)},{passive:true});
+addEventListener('pointerup',off);addEventListener('pointercancel',off);C.addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.tab)setTab(d.tab);
   else if(b.id==='trb'){const on=!meta.trend,u=me?.uid;run(async()=>{await put('meta','app',{...meta,trend:on});if(!on){clearTimeout(shT);shT=0;sentIds=null;await lim(Cloud.root().doc('shares/'+u).delete())}toast(on?'תודה, אתה משתתף':'ההשתתפות הופסקה והרשימה נמחקה')})}
@@ -929,13 +938,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.rj)rootDo(R=>R.doc('requests/'+d.rj).delete(),'הבקשה נדחתה');
   else if(d.rm2){if(rmA!==d.rm2){rmA=d.rm2;rFriends()}else{rmA='';rootDo(async R=>{const id=d.rm2;await R.doc('members/'+id).delete();await R.doc('stats/'+id).delete().catch(()=>{});await R.doc('shares/'+id).delete().catch(()=>{})},'הגישה הוסרה. הנתונים שלו לא נמחקו')}}
   else if(b.id==='add'||'add'in d)open({k:'form'});
-  else if(b.id==='alert'){color=color==='drink'?'':'drink';$('sort').value='drink';render()}
+  else if(b.id==='home')goHome();
+  else if(b.id==='alert'){color='drink';$('q').value='';$('sort').value='drink';setTab('stock');render()}
   else if('pp'in d)setPlace(d.pp);
   else if(d.place)open({k:'place',id:d.place});
   else if(b.id==='odd')open({k:'odd',ids:odd().slice(0,40).map(w=>w.id)});
   else if(b.id==='kinds')checkKinds(b);
   else if(b.id==='est')estimate(needs().map(w=>w.id));
   else if(d.cat)useCat(d.cat);
+  else if(d.sk){S.kindSet=true;setKind(d.sk);showSug(d.sf)}
   else if('scan'in d)scanInto();
   else if('fetch'in d)fetchDesc();
   else if('again'in d){S.big||=S.photo;readLabel(S)}
@@ -945,7 +956,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('re'in d){const s=S;b.disabled=true;b.textContent='מעריך מחדש…';estimate([s.id],false,true).then(()=>{if(S===s)redraw()})}
   else if(d.ok){S.check=S.check.filter(x=>x!==d.ok);unflag(d.ok)}
   else if(b.id==='pend'){$('hf').value='p';setTab('hist');render()}
-  else if(d.color){color=color===d.color?'':d.color;render()}
+  else if(d.color){if(Date.now()<lpT)return;color=color===d.color?'':d.color;render()}
   else if('close'in d)close();
   else if(d.w)open({k:'wine',id:d.w});
   else if(d.open)newDrink(d.open);
@@ -985,7 +996,7 @@ function show(inn){$('wait').hidden=true;$('login').hidden=inn;document.querySel
 function reset(){for(const k in PH)delete PH[k];asks=[];members=[];shop=[];stats=[];shares=[];trend=null;shErr=false;sentIds=null;clearTimeout(shT);shT=0;clearTimeout(pubT);frErr=stErr=false;sentSt='';clearTimeout(stT);stT=0;pairR=null;dishR=null;buyR=null;subs.forEach(f=>f());subs=[];clearTimeout(slow);wines=[];drinks=[];meta={};okW=okD=dead=false;db=null;color='';metaIn=false;ready2=null;AIK={};auto=false;$('key').value='';$('keyst').textContent=$('keydt').textContent='';if($('sheet').open)close()}
 const OWNER=window.WINE_OWNER||'';let me=null,isOwner=false;
 function begin(u){
-  reset();render();me=u;isOwner=!!u&&u.uid===OWNER;show(!!u);if(!u)return;
+  reset();render();me=u;isOwner=!!u&&u.uid===OWNER;$('keyw').hidden=!!OWNER&&!isOwner;show(!!u);if(!u)return;
   if(!OWNER||isOwner)return enter(u);
   // a friend: enter only after the owner approved
   const root=Cloud.root();let inside=false,asked=false,un=null;
