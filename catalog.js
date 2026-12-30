@@ -449,13 +449,13 @@ window.CATALOG_TEXT=`
 @לימונצ׳לו לימונצה;לוקסרדו|Luxardo|liqueur||איטליה
 לימונצ׳לו~Limoncello
 מרסקינו~Maraschino
-@אבסולוט|Absolut|other||שוודיה
+@אבסולוט|Absolut|vodka||שוודיה
 וודקה~Original Vodka
-@גריי גוס|Grey Goose|other||צרפת
+@גריי גוס|Grey Goose|vodka||צרפת
 וודקה~Vodka
-@סמירנוף|Smirnoff|other||
+@סמירנוף|Smirnoff|vodka||
 רד~No. 21 Vodka
-@בלוודר|Belvedere|other||פולין
+@בלוודר|Belvedere|vodka||פולין
 וודקה~Vodka
 @הנסי|Hennessy|other|קוניאק|צרפת
 VS~VS
@@ -470,9 +470,9 @@ VSOP~VSOP
 @קורבואזיה|Courvoisier|other|קוניאק|צרפת
 VS~VS
 VSOP~VSOP
-@ערק עלית;עלית|Elite Arak;Arak Elite|other||ישראל
+@ערק עלית;עלית|Elite Arak;Arak Elite|arak||ישראל
 ערק עלית~Elite Arak
-@ערק אשקלון|Arak Ashkelon;Ashkelon Arak|other||ישראל
+@ערק אשקלון|Arak Ashkelon;Ashkelon Arak|arak||ישראל
 ערק אשקלון~Ashkelon Arak
 @אוזו 12|Ouzo 12|other||יוון
 אוזו~Ouzo
@@ -480,4 +480,16 @@ VSOP~VSOP
 רוסו~Rosso Vermouth
 ביאנקו~Bianco Vermouth
 אקסטרה דריי~Extra Dry Vermouth
+@סטוליצ׳ניה|Stolichnaya;Stoli|vodka||
+וודקה~Vodka
+@פינלנדיה|Finlandia|vodka||פינלנד
+וודקה~Vodka
+@רוסקי סטנדרט|Russian Standard|vodka||רוסיה
+וודקה~Vodka
+@קטל וואן|Ketel One|vodka||הולנד
+וודקה~Vodka
+@ערק זחלאווי;זחלאווי|Zahlawi Arak;Arak Zahlawi|arak||
+ערק זחלאווי~Zahlawi Arak
+@ערק רמאללה|Arak Ramallah;Ramallah Arak|arak||
+ערק רמאללה~Ramallah Arak
 `;
