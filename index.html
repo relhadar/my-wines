@@ -91,11 +91,11 @@ h3.m{font-size:20px;margin:24px 0 4px}
 <button type="button" id="forgot">שכחתי סיסמה</button>
 <button type="button" id="join">עוד אין לי חשבון. להרשמה</button>
 </form></section>
-<section id="wait" class="w" hidden><div class="empty"><h2>הבקשה נשלחה</h2><p id="waitt"></p><p id="waw" hidden style="color:inherit"><a class="lk go" id="wa" target="_blank" rel="noopener" style="text-decoration:none;color:var(--on);background:var(--wine)">עדכון מי שהזמין אותי בוואטסאפ</a></p><button id="out2">יציאה מהחשבון</button></div></section>
+<section id="wait" class="w" hidden><div class="empty"><h2 id="waith" role="status">רגע…</h2><p id="waitt"></p><p id="waitd" dir="ltr" class="s" style="overflow-wrap:anywhere;user-select:all"></p><p id="waitr" hidden><button class="go" id="wretry">ניסיון נוסף</button></p><p id="waw" hidden style="color:inherit"><a class="lk go" id="wa" target="_blank" rel="noopener" style="text-decoration:none;color:var(--on);background:var(--wine)">עדכון מי שהזמין אותי בוואטסאפ</a></p><button id="out2">יציאה מהחשבון</button></div></section>
 <main class="w">
 <div id="msg" role="status">טוען את המלאי…</div>
 <section id="v-stock">
-<div id="opened" hidden></div><div id="stn" class="known" style="margin-top:12px" hidden>מנהל האתר יראה כמה בקבוקים יש לך ומתי נכנסת לאחרונה. הוא לא יראה באפליקציה את הבקבוקים עצמם.<br><button id="stok">הבנתי</button></div><button id="asks" class="al" data-tab="friends" hidden></button><button id="odd" class="al" hidden></button><button id="pend" class="al" hidden></button><button id="est" class="al" hidden></button>
+<div id="opened" hidden></div><div id="stn" class="known" style="margin-top:12px" hidden>מנהל האתר יראה כמה בקבוקים יש לך ומתי נכנסת לאחרונה. הוא לא יראה באפליקציה את הבקבוקים עצמם.<br><button id="stok">הבנתי</button></div><button id="asks" class="al" data-tab="friends" hidden></button><button id="newi" class="al" data-tab="ideas" hidden></button><button id="odd" class="al" hidden></button><button id="pend" class="al" hidden></button><button id="est" class="al" hidden></button>
 <div class="bar"><input id="q" type="search" placeholder="חיפוש שם, יקב, זן או סוג" aria-label="חיפוש"><select id="sort" aria-label="מיון"><option value="color">לפי סוג</option><option value="new">נוספו לאחרונה</option><option value="drink">לשתות קודם</option><option value="winery">לפי יצרן</option><option value="vintage">לפי בציר</option><option value="price">לפי מחיר</option><option value="score">לפי ציון</option></select></div>
 <div id="list"></div>
 </section>
@@ -111,7 +111,7 @@ h3.m{font-size:20px;margin:24px 0 4px}
 </style>
 <section id="v-value" hidden></section>
 <style>
-#v-best h2,#v-hist h2,#v-trends h2,#v-pair h2,#v-shop h2,#v-guide h2,#v-friends h2,#v-more h2{font-size:28px;margin:22px 0 6px}#v-trends h3,#v-pair h3,#v-shop h3,#v-guide h3,#v-friends h3{font-size:21px;margin:26px 0 8px}
+#v-ideas h2,#v-best h2,#v-hist h2,#v-trends h2,#v-pair h2,#v-shop h2,#v-guide h2,#v-friends h2,#v-more h2{font-size:28px;margin:22px 0 6px}#v-ideas h3,#v-trends h3,#v-pair h3,#v-shop h3,#v-guide h3,#v-friends h3{font-size:21px;margin:26px 0 8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.seg [aria-pressed=true]{background:var(--wine);color:var(--on);font-weight:700}
 .res{background:var(--panel);border-radius:14px;padding:14px;margin-top:12px}.res p{margin:6px 0 0}.res .act{margin-top:12px}.res h4{margin:0;font-size:18px}
 .menu{display:grid;gap:8px;margin-top:14px}.menu button{text-align:start;padding:14px 16px;display:grid;gap:2px}.menu b{font-size:18px}
@@ -121,7 +121,7 @@ h3.m{font-size:20px;margin:24px 0 4px}
 pre.rules{direction:ltr;text-align:left;overflow:auto;background:var(--panel);border-radius:12px;padding:12px;font-size:13px;max-height:260px}
 </style>
 <button id="backb" data-tab="more" style="margin-top:14px" hidden>חזרה</button>
-<section id="v-pair" hidden></section><section id="v-more" hidden></section><section id="v-shop" hidden></section><section id="v-guide" hidden></section><section id="v-trends" hidden></section><section id="v-friends" hidden></section>
+<section id="v-pair" hidden></section><section id="v-more" hidden></section><section id="v-shop" hidden></section><section id="v-guide" hidden></section><section id="v-trends" hidden></section><section id="v-friends" hidden></section><section id="v-ideas" hidden></section>
 <section id="v-best" hidden><h2>מומלץ לפתוח</h2><p class="s">לפי חלון השתייה והציונים שנתתם. ההמלצות מתחלפות מיום ליום.</p><div id="pk"></div><button id="alert" class="al" hidden></button></section>
 <section id="v-hist" hidden>
 <h2>היסטוריה</h2>
@@ -207,10 +207,10 @@ a{color:var(--wt)}.lk{display:inline-flex;align-items:center;min-height:44px;pad
 <div id="toast" role="status" hidden></div>
 <div id="lists" hidden></div>
 
-<script src="config.js?v=26"></script>
-<script src="guide.js?v=26"></script>
-<script src="catalog.js?v=26"></script>
-<script src="cloud.js?v=26"></script>
+<script src="config.js?v=28"></script>
+<script src="guide.js?v=28"></script>
+<script src="catalog.js?v=28"></script>
+<script src="cloud.js?v=28"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -405,8 +405,8 @@ function useCat(id){const p=CATI[id];if(!p||S?.k!=='form')return;S.vals={...S.va
   set('winery',p.m.he);set('name',p.he);set('nameEn',p.en);if(p.m.region)set('region',p.m.region);if(p.m.country)set('country',p.m.country);if(p.m.kind==='wine'){if(p.grape)set('grape',p.grape);if(p.color)S.color=p.color}else set('age',p.age?String(p.age):'');
   S.kind=p.m.kind;S.kindSet=true;S.auto=false;S.off=false;S.check=S.check.filter(x=>x==='vintage'||x==='abv'||x==='vol');S.cap='נבחר מהרשימה. נשאר להוסיף '+(p.m.kind==='wine'?'בציר, כמות ומחיר.':'כמות ומחיר.');S.more=true;const y=$('sheet').scrollTop;draw();$('sheet').scrollTop=y}
 /* ---------- views ---------- */
-const PAGES=['stock','pair','best','hist','more','value','shop','guide','trends','friends','backup'],MAIN=['stock','pair','best','more'];
-function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='best')rBest();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='trends')rTrends();if(t==='friends')rFriends();if(t==='more')rMore();scrollTo(0,0)}
+const PAGES=['stock','pair','best','hist','more','value','shop','guide','trends','friends','ideas','backup'],MAIN=['stock','pair','best','more'];
+function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='best')rBest();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='trends')rTrends();if(t==='friends'){rFriends();pullReq()}if(t==='ideas')rIdeas();if(t==='more')rMore();scrollTo(0,0)}
 const hay=w=>[w.winery,w.name,w.nameEn,w.vintage,w.grape,w.region,w.country,w.supplier,w.use,w.place,w.notes,w.barcode,w.style,w.cask,w.kind?kName(w):''].join(' ').toLowerCase();
 const fit=w=>color==='drink'?['now','late','past'].includes(stat(w)):gk(w)===color;
 function rBest(){const I=wines.filter(w=>w.qty>0),pk=picks(I),dq=I.filter(w=>['now','late','past'].includes(stat(w))).reduce((s,w)=>s+w.qty,0);
@@ -424,7 +424,8 @@ function render(){
   if(gone)cs.push(['gone','נגמרו',gone]);
   if(tab==='best')rBest();
   $('stn').hidden=!(OWNER&&!isOwner&&me&&ready()&&metaIn&&!meta.statOk);
-  const nq=waiting().length;$('asks').hidden=!nq;$('asks').textContent=nq===1?'חבר אחד מבקש להצטרף':nq+' חברים מבקשים להצטרף';
+  const ni=isOwner?allIdeas().filter(x=>!x.s).length:0;$('newi').hidden=!ni;$('newi').textContent=ni===1?'בקשה חדשה אחת ממשתמש':ni+' בקשות חדשות ממשתמשים';
+  const nq=waiting().length;const nb=isOwner&&(frErr||frOld);$('asks').hidden=!nq&&!nb;$('asks').textContent=!nq&&nb?'לא הצלחתי לבדוק אם יש בקשות הצטרפות. לפרטים':nq===1?'חבר אחד מבקש להצטרף':nq+' חברים מבקשים להצטרף';
   const od=odd().length;$('odd').hidden=!od;$('odd').textContent=od===1?'בקבוק אחד רשום כנראה בסוג משקה לא נכון. לבדיקה ותיקון':od+' בקבוקים רשומים כנראה בסוג משקה לא נכון. לבדיקה ותיקון';
   const ne=needs().length;$('est').hidden=!(K()&&ne);if(!estBusy)$('est').textContent=ne===1?'ליין אחד אין חלון שתייה. להעריך עכשיו':'ל־'+ne+' יינות אין חלון שתייה. להעריך עכשיו';
   $('aist').textContent=K()?'מוגדר. צילום תווית ימלא את הפרטים, וחלון השתייה יוערך אוטומטית.':'עוד לא הופעל. עד אז אפשר לצלם תווית לשמירה, לסרוק ברקוד ולהקליד ידנית.';if(document.activeElement!==$('key')&&!$('key').value)$('key').value=K();
@@ -848,9 +849,30 @@ function rGuide(){const G=window.GUIDE,V=$('v-guide');if(!G){V.innerHTML='<p>מ�
   <h3>משקאות אחרים</h3>${G.spirits.map(x=>`<details class="kn"><summary><span class="dot ${x.c}"></span><b>${x.t}</b></summary><p>${x.d}</p></details>`).join('')}`}
 
 /* more + friends */
-function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['hist','היסטוריה','מה נפתח, ציונים והערות'],['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(OWNER?[['trends','מגמות','מה נפוץ אצל משתמשים אחרים']]:[]),...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['value','שווי המלאי','סיכום, חיתוכים ומחירים'],['backup','הגדרות וגיבוי',(OWNER&&!isOwner?'':'זיהוי חכם, ')+'מראה, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>${isApp()?'':`<div class="known" style="margin-top:16px"><b>להשתמש כאפליקציה</b><p style="margin:4px 0 0">${instE?'הוספת MyCellar למסך הבית, בלי חנות אפליקציות.':/iphone|ipad/i.test(navigator.userAgent)?'ב-Safari: לחץ על כפתור השיתוף ובחר "הוספה למסך הבית". בפתיחה הראשונה מהאייקון צריך להיכנס שוב לחשבון.':'בתפריט הדפדפן בחר "הוספה למסך הבית" או "התקנת אפליקציה".'}</p>${instE?'<button id="inst">התקנה</button>':''}</div>`}`}
+function rMore(){$('v-more').innerHTML=`<h2>עוד</h2><div class="menu">${[['hist','היסטוריה','מה נפתח, ציונים והערות'],['shop','קניות','רשימה, מה עומד להיגמר ומה חסר'],['guide','מדור ידע','סוגי יין, אזורים וגוונים'],...(OWNER?[['trends','מגמות','מה נפוץ אצל משתמשים אחרים']]:[]),...(isOwner?[['friends','חברים','הזמנה ואישור מצטרפים']]:[]),['value','שווי המלאי','סיכום, חיתוכים ומחירים'],...(OWNER?[['ideas','רעיונות ובקשות',isOwner?'מה ביקשו המשתמשים, סטטוס ותשובות':'מה חסר לך? ספר לנו']]:[]),['backup','הגדרות וגיבוי',(OWNER&&!isOwner?'':'זיהוי חכם, ')+'מראה, סוגי משקה, גיבוי וחשבון']].map(x=>`<button data-tab="${x[0]}"><b>${x[1]}</b><span class="s">${x[2]}</span></button>`).join('')}</div>${isApp()?'':`<div class="known" style="margin-top:16px"><b>להשתמש כאפליקציה</b><p style="margin:4px 0 0">${instE?'הוספת MyCellar למסך הבית, בלי חנות אפליקציות.':/iphone|ipad/i.test(navigator.userAgent)?'ב-Safari: לחץ על כפתור השיתוף ובחר "הוספה למסך הבית". בפתיחה הראשונה מהאייקון צריך להיכנס שוב לחשבון.':'בתפריט הדפדפן בחר "הוספה למסך הבית" או "התקנת אפליקציה".'}</p>${instE?'<button id="inst">התקנה</button>':''}</div>`}`}
 let instE=null;const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instE=e;if(tab==='more')rMore()});addEventListener('appinstalled',()=>{instE=null;if(tab==='more')rMore()});
+/* ideas and requests. A person's own list is ideas/<uid> {items}, the owner's answers are replies/<uid> {m:{id:{s,r}}} */
+let ideas=[],replies={},idErr=false,idT='',idK='idea',idD='';
+const IK=[['idea','רעיון'],['fix','שיפור'],['bug','תקלה']],IS=['בבדיקה','מתוכנן','באוויר','לא כרגע'];
+const ikN=k=>(IK.find(x=>x[0]===k)||IK[0])[1];
+const allIdeas=()=>ideas.flatMap(d=>(Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id&&typeof x.t==='string').map(x=>({...x,u:d.id,...(replies[d.id]?.[x.id]||{})}))).sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+const whoN=u=>{if(u===me?.uid)return'אני';const m=members.find(x=>x.id===u);return m?m.name||m.email:'משתמש שהוסר'};
+function rIdeas(){const V=$('v-ideas');if(!OWNER||!me){V.innerHTML='';return}const f=document.activeElement,fi=V.contains(f)?f.id:'',fv=f?.value,A=allIdeas(),mine=A.filter(x=>x.u===me.uid),st=x=>`<span class="tag">${esc(x.s||'התקבל')}</span>`;
+  V.innerHTML=`<h2>רעיונות ובקשות</h2><p>חסר לך משהו? יש לך רעיון? נשמח לשמוע. נשתדל להוסיף ולשפר, אך לא נוכל להתחייב שכל בקשה תתבצע, או מתי.</p>
+  ${idErr?`<div class="known">${isOwner?'כדי שזה יעבוד צריך לעדכן את כללי ההרשאה. הנוסח נמצא תחת עוד, חברים.':'השליחה עוד לא פעילה. נסה שוב מאוחר יותר.'}</div>`:''}
+  <form id="idf"><div class="seg" style="grid-template-columns:repeat(3,1fr)">${IK.map(k=>`<button type="button" data-ik="${k[0]}" aria-pressed="${idK===k[0]}">${k[1]}</button>`).join('')}</div>
+  <label for="idt" style="margin-top:12px">${idK==='bug'?'מה קרה, ובאיזה מסך?':'מה היית רוצה שיהיה?'}</label><textarea id="idt" rows="4" maxlength="1000">${esc(idT)}</textarea>
+  <button class="go" style="width:100%;margin-top:10px" ${idErr?'disabled':''}>שליחה</button>${isOwner?'':'<p class="s">מנהל האתר יראה את השם שלך ואת מה שכתבת. משתמשים אחרים לא יראו.</p>'}</form>
+  ${isOwner?`<h3>מה ביקשו</h3>${A.length?`<button id="idc">העתקת כל הבקשות</button>`+A.map(x=>{const k=esc(x.u+'|'+x.id);return`<div class="res"><h4>${esc(whoN(x.u))}</h4><span class="s">${ikN(x.k)}${x.at?' · '+esc(fmt(x.at)):''}</span><p class="note">${esc(x.t)}</p>
+    <label for="is-${k}">סטטוס</label><select id="is-${k}" data-is="${k}"><option value="">חדש</option>${IS.map(o=>`<option ${x.s===o?'selected':''}>${o}</option>`).join('')}</select>
+    <label for="ir-${k}" style="margin-top:8px">תשובה למשתמש</label><input id="ir-${k}" data-ir="${k}" maxlength="300" value="${esc(x.r||'')}" placeholder="לא חובה">${x.u===me.uid?`<div class="act"><button data-idx="${esc(x.id)}">${idD===x.id?'לחץ שוב למחיקה':'מחיקה'}</button></div>`:''}</div>`}).join(''):'<p class="s">עוד אין בקשות.</p>'}`
+  :mine.length?`<h3>מה ששלחתי</h3>${mine.map(x=>`<div class="res"><span class="s">${ikN(x.k)}${x.at?' · '+esc(fmt(x.at)):''}</span> ${st(x)}<p class="note">${esc(x.t)}</p>${x.r?`<p><b>תשובה:</b> ${esc(x.r)}</p>`:''}<div class="act"><button data-idx="${esc(x.id)}">${idD===x.id?'לחץ שוב למחיקה':'מחיקה'}</button></div></div>`).join('')}`:''}`;
+  const e=fi&&$(fi);if(e){if(fi==='idt'||fi.startsWith('ir-'))e.value=fv;e.focus({preventScroll:true})}}
+const myItems=()=>{const d=ideas.find(x=>x.id===me.uid);return Array.isArray(d?.items)?d.items:[]};
+function sendIdea(){const t=idT.trim();if(t.length<3)return toast('כתוב קודם מה חסר לך.');if(myItems().length>=50)return toast('יש כבר 50 בקשות. מחק ישנות כדי לשלוח חדשה.');const u=me.uid,k=idK;
+  run(async()=>{await lim(Cloud.root().doc('ideas/'+u).set({items:[...myItems(),{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),k,t:t.slice(0,1000),at:today()}]}));if($('idt'))$('idt').value='';idT='';rIdeas();toast('תודה! הבקשה נשלחה')})}
+function answer(key,o){const[u,id]=key.split('|'),m=replies[u]||{},n={s:'',r:'',...(m[id]||{}),...o};if(n.r&&!n.s)n.s=IS[0];run(async()=>{await lim(Cloud.root().doc('replies/'+u).set({m:{...m,[id]:n}}));toast('נשמר')})}
 const waiting=()=>asks.filter(a=>!members.some(m=>m.id===a.id));
 const RULES=()=>`rules_version = '2';
 service cloud.firestore {
@@ -893,6 +915,18 @@ service cloud.firestore {
       allow read: if member();
       allow write: if owner();
     }
+    match /ideas/{uid} {
+      allow read: if owner() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50;
+      allow delete: if owner() || (request.auth != null && request.auth.uid == uid);
+    }
+    match /replies/{uid} {
+      allow read: if owner() || (request.auth != null && request.auth.uid == uid);
+      allow write: if owner();
+    }
     match /stats/{uid} {
       allow read: if owner() || (request.auth != null && request.auth.uid == uid);
       allow create, update: if member() && request.auth.uid == uid
@@ -907,17 +941,24 @@ service cloud.firestore {
   }
 }`;
 function OWNER_ID(){return window.WINE_OWNER||''}
+// Phones pause a page in the background, and live updates may not resume. So the owner's list is also fetched on return
+let frOld=false,frAt='',pulling=false;
+async function pullReq(){if(!isOwner||!db||pulling)return;pulling=true;const my=db;try{const R=Cloud.root(),[a,m]=await lim(Promise.all([R.collection('requests').list(),R.collection('members').list()]));if(db!==my)return;asks=a;members=m;frErr=frOld=false;frAt=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}catch(e){console.error(e);if(db!==my)return;if(e?.code==='permission-denied')frErr=true;else frOld=true}finally{pulling=false}render();if(tab==='friends')rFriends()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullReq()});addEventListener('pageshow',e=>{if(e.persisted)pullReq()});
 function rFriends(){const V=$('v-friends');if(!isOwner){V.innerHTML='';return}const Q=waiting();
   V.innerHTML=`<h2>חברים</h2><p>כל חבר נרשם בעצמו, ואחרי שתאשר אותו הוא מקים מלאי משלו. חברים לא רואים את המלאי שלך או אחד של השני. כאן רואים רק כמה בקבוקים הזינו ומתי נכנסו.</p>
-  ${frErr||stErr||shErr?`<div class="known"><b>צריך לעדכן פעם אחת את כללי ההרשאה.</b><p>ב-Firebase: Firestore, לשונית Rules. החלף את הכול בטקסט הזה ולחץ Publish.</p><button id="rcopy">העתקת הכללים</button></div><pre class="rules">${esc(RULES())}</pre>`:''}
+  ${frErr||stErr||shErr||idErr?`<div class="known"><b>צריך לעדכן פעם אחת את כללי ההרשאה.</b><p>ב-Firebase: Firestore, לשונית Rules. החלף את הכול בטקסט הזה ולחץ Publish.</p><button id="rcopy">העתקת הכללים</button></div><pre class="rules" style="-webkit-user-select:all;user-select:all">${esc(RULES())}</pre>`:''}
   <p><button class="go" id="invite" ${frErr?'disabled':''}>הזמנת חבר</button></p>
-  <h3>ממתינים לאישור</h3>${Q.length?Q.map(a=>`<div class="row"><span><b>${esc(a.name||'בלי שם')}</b><span class="s">${esc(a.email)}${a.at?' · '+fmt(a.at):''}</span></span><span><button class="go" data-ap="${esc(a.id)}">אישור</button> <button data-rj="${esc(a.id)}">דחייה</button></span></div>`).join('')+'<p class="s">אשר רק מי שאתה מכיר ומצפה לו.</p>':'<p class="s">אין בקשות כרגע.</p>'}
+  <h3>ממתינים לאישור</h3><p class="s">${frOld?'לא הצלחתי לבדוק עכשיו. סגור ופתח את האפליקציה.':frAt?'נבדק ב־'+frAt:''}</p><p><button id="frp">בדיקה עכשיו</button></p>${Q.length?Q.map(a=>`<div class="row"><span><b>${esc(a.name||'בלי שם')}</b><span class="s">${esc(a.email)}${a.at?' · '+fmt(a.at):''}</span></span><span><button class="go" data-ap="${esc(a.id)}">אישור</button> <button data-rj="${esc(a.id)}">דחייה</button></span></div>`).join('')+'<p class="s">אשר רק מי שאתה מכיר ומצפה לו.</p>':'<p class="s">אין בקשות כרגע.</p>'}
   <h3>חברים פעילים</h3>${members.length?members.map(m=>`<div class="row"><span><b>${esc(m.name||m.email)}</b><span class="s">${esc(m.email)}<br>${esc(statText(m.id))}</span></span><button data-rm2="${esc(m.id)}">${rmA===m.id?'לחץ שוב להסרה':'הסרה'}</button></div>`).join(''):'<p class="s">עוד אין חברים.</p>'}
   <p class="s">הזיהוי החכם והאחסון חינמיים, אבל המכסה משותפת לכולם. כמנהל הפרויקט ב-Firebase יש לך יכולת טכנית לראות את הנתונים שלהם, ולכן כדאי לספר להם.</p>`}
 let rmA='';
 const rootDo=(f,t)=>run(async()=>{await lim(f(Cloud.root()));toast(t)});
 
 /* ---------- events ---------- */
+$('v-ideas').addEventListener('input',e=>{if(e.target.id==='idt')idT=e.target.value});
+$('v-ideas').addEventListener('submit',e=>{e.preventDefault();sendIdea()});
+$('v-ideas').addEventListener('change',e=>{const d=e.target.dataset;if(d.is)answer(d.is,{s:e.target.value});else if(d.ir)answer(d.ir,{r:e.target.value.trim().slice(0,300)})});
 /* a long press on any colour chip shows the whole list again; the tap that follows it is ignored */
 let lpT=0,lpH=0,lpX=0,lpY=0,lpOn=false;
 {const C=$('colors'),off=()=>{clearTimeout(lpH);if(lpOn){lpOn=false;lpT=Date.now()+400}};
@@ -941,6 +982,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='invite'){const u=location.origin+location.pathname.replace(/index\.html$/,''),t='מזמין אותך ל-MyCellar, לניהול מלאי היינות והמשקאות שלך. נכנסים לקישור, לוחצים "להרשמה", ואני מאשר:';navigator.share?navigator.share({text:t,url:u}).catch(()=>{}):navigator.clipboard.writeText(t+' '+u).then(()=>toast('ההזמנה הועתקה')).catch(()=>toast(u))}
   else if(b.id==='rcopy')navigator.clipboard.writeText(RULES()).then(()=>toast('הכללים הועתקו')).catch(()=>toast('ההעתקה נחסמה. סמן והעתק ידנית'));
   else if(d.ap){const a=asks.find(x=>x.id===d.ap);if(a)rootDo(async R=>{await R.doc('members/'+a.id).set({email:a.email||'',name:a.name||'',at:today()});await R.doc('requests/'+a.id).delete()},(a.name||a.email)+' אושר')}
+  else if(d.ik){idK=d.ik;rIdeas()}
+  else if(d.idx){if(idD!==d.idx){idD=d.idx;rIdeas()}else{idD='';run(async()=>{await lim(Cloud.root().doc('ideas/'+me.uid).set({items:myItems().filter(x=>x.id!==d.idx)}));toast('נמחק')})}}
+  else if(b.id==='frp'){b.disabled=true;b.textContent='בודק…';pullReq()}
+  else if(b.id==='wretry')location.reload();
+  else if(b.id==='idc')navigator.clipboard.writeText(allIdeas().map(x=>[x.at,whoN(x.u),ikN(x.k),x.s||'חדש',x.t.replace(/\s+/g,' ')].join(' | ')).join('\n')).then(()=>toast('הבקשות הועתקו')).catch(()=>toast('ההעתקה נחסמה'));
   else if(d.rj)rootDo(R=>R.doc('requests/'+d.rj).delete(),'הבקשה נדחתה');
   else if(d.rm2){if(rmA!==d.rm2){rmA=d.rm2;rFriends()}else{rmA='';rootDo(async R=>{const id=d.rm2;await R.doc('members/'+id).delete();await R.doc('stats/'+id).delete().catch(()=>{});await R.doc('shares/'+id).delete().catch(()=>{})},'הגישה הוסרה. הנתונים שלו לא נמחקו')}}
   else if(b.id==='add'||'add'in d)open({k:'form'});
@@ -1000,22 +1046,30 @@ function setTheme(t){if(!['light','dark','auto'].includes(t))return;try{localSto
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>setTheme(curTheme()));setTheme(curTheme());
 let subs=[],slow,metaIn=false;
 function show(inn){$('wait').hidden=true;$('login').hidden=inn;document.querySelector('main').hidden=!inn;document.querySelector('nav').hidden=!inn;$('rack').hidden=!inn;$('colors').hidden=!inn}
-function reset(){for(const k in PH)delete PH[k];asks=[];members=[];shop=[];stats=[];shares=[];trend=null;shErr=false;sentIds=null;clearTimeout(shT);shT=0;clearTimeout(pubT);frErr=stErr=false;sentSt='';clearTimeout(stT);stT=0;pairR=null;dishR=null;buyR=null;subs.forEach(f=>f());subs=[];clearTimeout(slow);wines=[];drinks=[];meta={};okW=okD=dead=false;db=null;color='';metaIn=false;ready2=null;AIK={};auto=false;$('key').value='';$('keyst').textContent=$('keydt').textContent='';if($('sheet').open)close()}
+function reset(){ideas=[];replies={};idErr=false;idT=idD='';idK='idea';$('v-ideas').innerHTML='';for(const k in PH)delete PH[k];asks=[];members=[];shop=[];stats=[];shares=[];trend=null;shErr=false;sentIds=null;clearTimeout(shT);shT=0;clearTimeout(pubT);frErr=stErr=frOld=false;frAt='';sentSt='';clearTimeout(stT);stT=0;pairR=null;dishR=null;buyR=null;subs.forEach(f=>f());subs=[];clearTimeout(slow);wines=[];drinks=[];meta={};okW=okD=dead=false;db=null;color='';metaIn=false;ready2=null;AIK={};auto=false;$('key').value='';$('keyst').textContent=$('keydt').textContent='';if($('sheet').open)close()}
 const OWNER=window.WINE_OWNER||'';let me=null,isOwner=false;
 function begin(u){
   reset();render();me=u;isOwner=!!u&&u.uid===OWNER;$('keyw').hidden=!!OWNER&&!isOwner;show(!!u);if(!u)return;
   if(!OWNER||isOwner)return enter(u);
   // a friend: enter only after the owner approved
-  const root=Cloud.root();let inside=false,asked=false,un=null;
-  const hold=t=>{inside=false;subs=subs.filter(f=>f!==un);reset();subs=un?[un]:[];show(true);document.querySelector('main').hidden=document.querySelector('nav').hidden=true;$('rack').hidden=$('colors').hidden=true;$('wait').hidden=false;$('waw').hidden=true;$('waitt').textContent=t};
-  hold('בודק את ההרשאה…');
-  un=root.doc('members/'+u.uid).onSnapshot(async s=>{
-    if(s.data()){if(!inside){inside=true;subs=[un];show(true);enter(u,un)}return}
-    if(s.metadata.fromCache)return;if(inside||!asked)hold('מנהל האתר צריך לאשר אותך. המסך ייפתח לבד אחרי האישור, ואפשר גם לסגור ולחזור אחר כך.');
-    if(asked)return;asked=true;
-    try{const q=root.doc('requests/'+u.uid);let old=await q.get();if(!old){old={email:u.email||'',name:($('nm').value.trim()||'').slice(0,60),at:today()};await q.set(old)}
-      $('wa').href='https://wa.me/?text='+encodeURIComponent('היי, נרשמתי ל-MyCellar'+(old.name?' בשם '+old.name:'')+' ('+old.email+'). אפשר לאשר אותי? '+location.origin+location.pathname.replace(/index\.html$/,''));$('waw').hidden=false}catch(e){console.error(e);$('waitt').textContent='הבקשה לא נשלחה. ייתכן שמנהל האתר עוד לא פתח את ההצטרפות. נסה שוב מאוחר יותר.'}
-  },e=>{console.error(e);hold('עוד אין לך גישה. ייתכן שמנהל האתר עוד לא פתח את ההצטרפות.')});
+  const root=Cloud.root();let inside=false,asked=false,un=null,stop=()=>{};
+  const hold=(h,t)=>{inside=false;subs=subs.filter(f=>f!==un);reset();subs=un?[un]:[];show(true);document.querySelector('main').hidden=document.querySelector('nav').hidden=true;$('rack').hidden=$('colors').hidden=true;$('wait').hidden=false;$('waw').hidden=$('waitr').hidden=true;$('waitd').textContent='';$('waith').textContent=h;$('waitt').textContent=t};
+  hold('רגע…','בודק את ההרשאה. אל תסגור עדיין.');
+  un=root.doc('members/'+u.uid).onSnapshot(s=>{
+    if(s.data()){if(!inside){inside=true;stop();subs=[un];show(true);enter(u,un)}return}
+    if(s.metadata.fromCache)return;
+    if(asked){if(inside)hold('מחכים לאישור','מנהל האתר צריך לאשר אותך. המסך ייפתח לבד אחרי האישור.');return}
+    asked=true;hold('שולח את הבקשה…','אל תסגור עדיין. זה לוקח כמה שניות.');
+    // "sent" is shown only once the server itself has the request
+    const q=root.doc('requests/'+u.uid);let wrote=false,sent=false;
+    const fail=e=>{if(sent||inside)return;console.error(e);$('waith').textContent='הבקשה עוד לא נשלחה';$('waitt').textContent=e?.code==='permission-denied'?'ההצטרפות עוד לא פתוחה. עדכן את מי שהזמין אותך.':'כנראה אין חיבור יציב. בדוק את האינטרנט ונסה שוב.';$('waitd').textContent=String(e?.code||e?.message||'').slice(0,80);$('waitr').hidden=false};
+    const tm=setTimeout(()=>fail({code:'timeout'}),15000);
+    const rq=q.onSnapshot(x=>{const o=x.data();if(inside||sent)return;
+      if(o&&!x.metadata.fromCache&&!x.metadata.hasPendingWrites){sent=true;clearTimeout(tm);$('waith').textContent='הבקשה נשלחה';$('waitt').textContent='הבקשה הגיעה למנהל האתר, והוא צריך לאשר אותך. המסך ייפתח לבד אחרי האישור, ואפשר גם לסגור ולחזור אחר כך.';$('waitd').textContent='';$('waitr').hidden=true;
+        $('wa').href='https://wa.me/?text='+encodeURIComponent('היי, נרשמתי ל-MyCellar'+(o.name?' בשם '+o.name:'')+' ('+o.email+'). אפשר לאשר אותי? '+location.origin+location.pathname.replace(/index\.html$/,''));$('waw').hidden=false}
+      else if(!o&&!x.metadata.fromCache&&!wrote){wrote=true;q.set({email:u.email||'',name:($('nm').value.trim()||'').slice(0,60),at:today()}).catch(fail)}},fail);
+    subs.push(rq,()=>clearTimeout(tm));stop=()=>{clearTimeout(tm);rq()}
+  },e=>{console.error(e);hold('אין גישה כרגע','ייתכן שמנהל האתר עוד לא פתח את ההצטרפות, או שאין חיבור. נסה שוב.');$('waitd').textContent=String(e?.code||'').slice(0,80);$('waitr').hidden=false});
   subs=[un];
 }
 /* trends: people who agreed share only ids from the brand list. The owner's app adds them up, and everyone else sees only the totals */
@@ -1048,7 +1102,10 @@ function enter(u,keep){
     db.doc('meta/app').onSnapshot(s=>{meta=s.data()||{};if(!s.metadata?.fromCache)metaIn=true;share1();share2();if(tab==='trends')rTrends();if(meta.theme&&meta.theme!==curTheme())setTheme(meta.theme);render()},()=>{}),
     db.collection('shop').onSnapshot(s=>{shop=rows(s);if(tab==='shop')rShop()},e=>console.error(e))];
   if(OWNER)subs.push(Cloud.root().doc('public/trends').onSnapshot(s=>{trend=s.data()||null;if(tab==='trends')rTrends()},e=>{console.error(e);shErr=true;if(tab==='trends')rTrends()}));
-  if(isOwner){const R=Cloud.root(),bad2=e=>{console.error(e);frErr=true;if(tab==='friends')rFriends()};
+  if(OWNER){const R=Cloud.root(),re=()=>{render();if(tab==='ideas')rIdeas()},bi=e=>{console.error(e);idErr=true;re();if(tab==='friends')rFriends()};
+    if(isOwner)subs.push(R.collection('ideas').onSnapshot(s=>{ideas=rows(s);re()},bi),R.collection('replies').onSnapshot(s=>{replies=Object.fromEntries(rows(s).map(x=>[x.id,x.m||{}]));re()},bi));
+    else subs.push(R.doc('ideas/'+me.uid).onSnapshot(s=>{ideas=[{...(s.data()||{}),id:me.uid}];re()},bi),R.doc('replies/'+me.uid).onSnapshot(s=>{replies={[me.uid]:s.data()?.m||{}};re()},bi))}
+  if(isOwner){const R=Cloud.root(),bad2=e=>{console.error(e);frErr=true;render();if(tab==='friends')rFriends()};
     subs.push(R.collection('requests').onSnapshot(s=>{asks=rows(s);render();if(tab==='friends')rFriends()},bad2),R.collection('members').onSnapshot(s=>{members=rows(s);render();publish();if(tab==='friends')rFriends()},bad2),R.collection('shares').onSnapshot(s=>{shares=rows(s);if(!s.metadata.fromCache)publish()},e=>{console.error(e);shErr=true;if(tab==='friends')rFriends()}),R.collection('stats').onSnapshot(s=>{stats=rows(s);if(tab==='friends')rFriends()},e=>{console.error(e);stErr=true;if(tab==='friends')rFriends()}))}
 }
 const LE=e=>({'auth/invalid-credential':'המייל או הסיסמה שגויים.','auth/wrong-password':'המייל או הסיסמה שגויים.','auth/user-not-found':'המייל או הסיסמה שגויים.','auth/email-already-in-use':'המייל הזה כבר רשום. עבור לכניסה, או לחץ שם על שכחתי סיסמה.','auth/weak-password':'הסיסמה חלשה מדי.','auth/operation-not-allowed':'ההרשמה סגורה כרגע. פנה למנהל האתר.','auth/admin-restricted-operation':'ההרשמה סגורה כרגע. פנה למנהל האתר.','auth/invalid-email':'כתובת המייל לא תקינה.','auth/too-many-requests':'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.','auth/network-request-failed':'אין חיבור לאינטרנט.'})[e?.code]||'הכניסה לא הצליחה ('+(e?.code||'שגיאה')+').';
