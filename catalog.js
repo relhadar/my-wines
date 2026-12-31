@@ -457,17 +457,17 @@ window.CATALOG_TEXT=`
 רד~No. 21 Vodka
 @בלוודר|Belvedere|vodka||פולין
 וודקה~Vodka
-@הנסי|Hennessy|other|קוניאק|צרפת
+@הנסי|Hennessy|brandy|קוניאק|צרפת
 VS~VS
 VSOP~VSOP
 XO~XO
-@רמי מרטן|Remy Martin|other|קוניאק|צרפת
+@רמי מרטן|Remy Martin|brandy|קוניאק|צרפת
 VSOP~VSOP
 XO~XO
-@מרטל|Martell|other|קוניאק|צרפת
+@מרטל|Martell|brandy|קוניאק|צרפת
 VS~VS
 VSOP~VSOP
-@קורבואזיה|Courvoisier|other|קוניאק|צרפת
+@קורבואזיה|Courvoisier|brandy|קוניאק|צרפת
 VS~VS
 VSOP~VSOP
 @ערק עלית;עלית|Elite Arak;Arak Elite|arak||ישראל

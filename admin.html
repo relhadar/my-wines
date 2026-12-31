@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<script>try{const t=localStorage.getItem("theme")||"light";if(t!=="auto")document.documentElement.dataset.theme=t}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="icon" href="icon-192.png">
+<title>MyCellar ניהול</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Suez+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0911);--ink:light-dark(#22121a,#f8e9ed);--soft:light-dark(#6d5a63,#c9a5b2);--line:light-dark(#eee7ea,#3a1826);--panel:light-dark(#f7f3f5,#301320);--wine:light-dark(#8c1738,#c9385f);--wt:light-dark(#8c1738,#ff9db4);--on:#fff;--okc:light-dark(#2c6a4b,#9fd8b6);--ph:light-dark(#ece4e7,#8a5264);--ph2:light-dark(#d9ccd1,#5d2f40)}
+:root[data-theme=dark] body{background-image:radial-gradient(130% 420px at 50% 0,#4a1226,transparent);background-repeat:no-repeat}@media(prefers-color-scheme:dark){:root:not([data-theme]) body{background-image:radial-gradient(130% 420px at 50% 0,#4a1226,transparent);background-repeat:no-repeat}}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#22121a;--soft:#6d5a63;--line:#eee7ea;--panel:#f7f3f5;--wine:#8c1738;--wt:#8c1738;--on:#fff;--okc:#2c6a4b;--ph:#ece4e7;--ph2:#d9ccd1}:root[data-theme=dark]{--bg:#1d0911;--ink:#f8e9ed;--soft:#c9a5b2;--line:#3a1826;--panel:#301320;--wine:#c9385f;--wt:#ff9db4;--on:#fff;--okc:#9fd8b6;--ph:#8a5264;--ph2:#5d2f40}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Suez One",Heebo,serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:14px;background:var(--panel);padding:8px 16px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.go{background:var(--wine);color:var(--on);font-weight:700}
+.w{max-width:900px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{padding-bottom:40px;background-image:none!important}
+.hat{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border-radius:14px;padding:4px;margin-bottom:14px;max-width:360px}.hat a{text-align:center;text-decoration:none;color:inherit;border-radius:11px;padding:7px 10px;min-height:38px}.hat [aria-current]{background:var(--wine);color:var(--on);font-weight:700}.hat b{display:inline-block;min-width:22px;margin-inline-start:6px;padding:0 6px;border-radius:11px;background:var(--wine);color:var(--on);font-size:14px;line-height:22px}
+
+header{padding-block:calc(18px + env(safe-area-inset-top,0px)) 0}
+h1{font-size:30px}h2{font-size:25px;margin:24px 0 8px}h3{font-size:19px;margin:22px 0 8px}
+.s{font-size:14px;color:var(--soft);margin:4px 0}
+input,select{width:100%;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px}
+label{display:block;font-size:14px;color:var(--soft);margin-top:10px}
+#tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding-inline:16px}#tabs button{flex:none;border-radius:22px}#tabs [aria-current]{background:var(--wine);color:var(--on);font-weight:700}
+#tabs b{margin-inline-start:6px;padding:0 7px;border-radius:10px;background:var(--wt);color:var(--bg);font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.kp div{background:var(--panel);border-radius:14px;padding:12px 14px}.kp b{display:block;font-size:28px;line-height:1.2}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border-bottom:1px solid var(--line);padding-block:12px}.row b,.row .s{overflow-wrap:anywhere}.act{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--panel);border-radius:14px;padding:12px 14px;margin-top:10px}.card input,.card select{background:var(--bg)}.card p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.warn{background:light-dark(#fdeadb,#4a2a14);border-radius:14px;padding:12px 14px;margin-top:14px}
+.tag{font-size:13px;border-radius:8px;padding:1px 8px;background:light-dark(#fbdde3,#8c2a44)}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--panel);border-radius:12px;padding:12px;max-height:260px;overflow:auto;-webkit-user-select:all;user-select:all}
+a{color:var(--wt)}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;background:#2a0a16;color:#fff;border-radius:14px;padding:12px 16px;z-index:9}
+#login{max-width:420px;margin:30px auto}#login .go{width:100%;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div id="hat" class="hat" role="navigation" aria-label="מעבר בין משתמש לניהול" hidden><a href="./">משתמש</a><a href="admin.html" aria-current="page">ניהול</a></div>
+<h1>MyCellar ניהול</h1>
+<nav id="tabs" hidden></nav>
+</div></header>
+<main class="w">
+<form id="login" hidden><h2>כניסת מנהלים</h2><label for="em">מייל</label><input id="em" type="email" dir="ltr" autocomplete="username"><label for="pw">סיסמה</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"><p id="lerr" role="alert"></p><button class="go">כניסה</button></form>
+<div id="msg" role="status">טוען…</div>
+<div id="view" hidden></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="config.js?v=34"></script>
+<script src="cloud.js?v=34"></script>
+<script src="catalog.js?v=34"></script>
+<script src="facts.js?v=34"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),OWNER=window.WINE_OWNER||'',PROJECT=(window.WINE_CONFIG||{}).projectId||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=t=>' '+String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7'’`"׳״]/g,'').replace(/[^a-zא-ת0-9]+/g,' ').trim()+' ';
+const plainN=t=>plain(t).replace(/[&]/g,' ').trim();
+const CAT=[],MAKER=[];
+{let m=null;for(const l of String(window.CATALOG_TEXT||'').split('\n')){const x=l.trim();if(!x)continue;
+  if(x[0]==='@'){const[h,e,k,rg,co]=x.slice(1).split('|').map(y=>(y||'').trim()),H=h.split(';'),E=e.split(';');m={he:H[0],en:E[0],kind:k,region:rg,country:co,keys:[...H,...E].map(plainN).filter(Boolean),mid:plainN(E[0]).replace(/ /g,'-')};MAKER.push(m)}
+  else if(m){const[h,e,c,g,a]=x.split('~').map(y=>(y||'').trim()),p={m,he:h,en:e||h,color:{r:'red',w:'white',p:'rose',s:'spark',d:'sweet'}[c]||'',grape:g||'',age:+a||null};p.id=m.mid+'_'+plainN(p.en).replace(/ /g,'-');
+    p.need=[p.he,p.en].map(n=>plainN(n).split(' ').filter(t=>t&&!m.keys.some(k=>k.split(' ').includes(t))&&!['year','old','the','years','שנים'].includes(t)&&t!==String(p.age)));p.hay=' '+[...m.keys,plainN(p.he),plainN(p.en),p.age||''].join(' ');CAT.push(p)}}}
+const CATI=Object.fromEntries(CAT.map(p=>[p.id,p]));
+const isW=w=>!w?.kind||w.kind==='wine',FX=window.FACTS||{src:{}};
+function catOf(w){ // the listed product a card means, or null. Maker and every word of the product name must appear
+  const t=' '+[w.winery,w.name,w.nameEn,w.grape].map(plainN).join(' ')+' ',has=x=>t.includes(' '+x+' ');let best=null,bs=0;const kd=isW(w)?'wine':w.kind;
+  for(const p of CAT){if(p.m.kind!==kd||!p.m.keys.some(has))continue;
+    const age=+w.age||null;if(p.age?!(age===p.age||!age&&has(String(p.age))):age)continue;
+    const ok=p.need.filter(n=>n.every(has)&&(n.length||p.age||CAT.filter(q=>q.m===p.m).length===1));if(!ok.length)continue;
+    if(p.color&&w.color&&isW(w)&&p.color!==w.color)continue;
+    const sc=1+Math.max(...ok.map(n=>n.join('').length));if(sc>bs){bs=sc;best=p}}
+  return best}
+function suggest(q,kind){const T=plainN(q).split(' ').filter(Boolean);if(!T.length||T.join('').length<2)return[];
+  return CAT.map((p,i)=>{if(kind&&p.m.kind!==kind)return null;let sc=0;for(const t of T){const j=p.hay.indexOf(' '+t);if(j<0)return null;sc+=p.hay.includes(' '+t+' ')||p.hay.endsWith(' '+t)?2:1}return[p,sc,i]}).filter(Boolean).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,8).map(x=>x[0])}
+const pName=p=>p.m.keys.some(k=>k&&plainN(p.he).startsWith(k))?p.he:p.m.he+' '+p.he;
+function showSug(id){const e=$('sug');if(!e)return;const q=S?.k==='form'?[val('f-winery'),val('f-name'),val('f-nameEn')].join(' '):'',L=q?suggest(q,S.kind):[];
+  // only the chosen kind is listed. If the kind is still the default and nothing fits, offer to switch
+  if(!L.length){const o=q&&!S.kindSet?suggest(q)[0]:null;if(!o){e.hidden=true;return}$('d-'+id)?.append(e);e.hidden=false;const k=o.m.kind,n=kName({kind:k});
+    e.innerHTML=`<button type="button" data-sk="${k}" data-sf="${esc(id)}"><b>${k==='other'?'נראה שזה משקה אחר, לא יין':'נראה שזה '+n+', לא יין'}</b><span class="s">לחיצה תשנה את סוג המשקה ותציג את ההתאמות</span></button>`;return}$('d-'+id)?.append(e);e.hidden=false;e.innerHTML=L.map(p=>`<button type="button" data-cat="${esc(p.id)}"><b>${esc(pName(p))}</b><span class="s">${esc(p.m.en+', '+p.en)}</span></button>`).join('')+'<p class="s">לא ברשימה? פשוט המשך להקליד.</p>'}
+function useCat(id){const p=CATI[id];if(!p||S?.k!=='form')return;S.vals={...S.vals,...vals()};const v=S.vals,set=(k,x)=>{v['f-'+k]=x||''};
+  set('winery',p.m.he);set('name',p.he);set('nameEn',p.en);if(p.m.region)set('region',p.m.region);if(p.m.country)set('country',p.m.country);if(p.m.kind==='wine'){if(p.grape)set('grape',p.grape);if(p.color)S.color=p.color}else set('age',p.age?String(p.age):'');
+  S.kind=p.m.kind;S.kindSet=true;S.auto=false;S.off=false;S.check=S.check.filter(x=>x==='vintage'||x==='abv'||x==='vol');S.cap='נבחר מהרשימה. נשאר להוסיף '+(p.m.kind==='wine'?'בציר, כמות ומחיר.':'כמות ומחיר.');S.more=true;const y=$('sheet').scrollTop;draw();$('sheet').scrollTop=y}
+/* ---------- views ---------- */
+const PAGES=['stock','pair','best','hist','more','value','shop','guide','trends','ideas','agent','backup'],MAIN=['stock','pair','best','more'];
+function setTab(t){tab=t;for(const k of PAGES)$('v-'+k).hidden=k!==t;const m=MAIN.includes(t)?t:'more';for(const k of MAIN)k===m?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current');$('rack').hidden=$('colors').hidden=t!=='stock';$('backb').hidden=MAIN.includes(t);if(t==='value'&&okW&&needP().length){setTimeout(()=>{if(db&&tab==='value')appraise(needP().map(w=>w.id),true)},300)}if(t==='pair')rPair();if(t==='best')rBest();if(t==='shop')rShop();if(t==='guide')rGuide();if(t==='trends')rTrends();if(t==='ideas')rIdeas();if(t==='agent')rAgent();if(t==='more')rMore();scrollTo(0,0)}
+const hay=w=>[w.winery,w.name,w.nameEn,w.vintage,w.grape,w.region,w.country,w.supplier,w.use,w.place,w.notes,w.barcode,w.style,w.cask,w.kind?kName(w):''].join(' ').toLowerCase();
+const fit=w=>color==='drink'?due(w):gk(w)===color;
+function rBest(){const I=wines.filter(w=>w.qty>0),pk=picks(I),dq=I.filter(due).reduce((s,w)=>s+w.qty,0);
+  $('alert').hidden=!dq;$('alert').textContent=dq===1?'בקבוק אחד לשתות בקרוב. להצגה במלאי':dq+' בקבוקים לשתות בקרוב. להצגה במלאי';
+  $('pk').innerHTML=!okW?'':pk.map(w=>`<button data-w="${esc(w.id)}"><span class="im" data-pid="${esc(w.id)}">${pic(w,PH[w.id])}</span><b>${esc(title(w))}</b><span class="s">${esc(whyNow(w))}</span></button>`).join('')||'<p style="grid-column:1/-1">כרגע אין יין שבשל לפתיחה. כשיהיה, הוא יופיע כאן.</p>';sharpen(pk)}
+function goHome(){if(!me)return;color='';$('q').value='';if($('sort').value==='drink')$('sort').value='color';setTab('stock');render()}
+function render(){
+  const inS=wines.filter(w=>w.qty>0),n=inS.reduce((s,w)=>s+w.qty,0);
+  $('total').textContent=okW?btl(n):'';
+  const ord=['red','white','rose','spark','orange','sweet','none',...KIND.map(k=>k[0])];
+  const gone=wines.filter(w=>!(w.qty>0)).length;
+  const cs=[...COL.map(c=>[c[0],c[2]]),['none','בלי צבע'],...KIND.map(k=>[k[0],k[2]])].map(([k,l])=>[k,l,inS.filter(w=>gk(w)===k).reduce((s,w)=>s+w.qty,0)]).filter(x=>x[2]);
+  const dn=inS.filter(due);if(dn.length)cs.push(['drink','לשתות בקרוב',dn.reduce((s,w)=>s+w.qty,0)]);
+  $('rack').innerHTML=ord.map(k=>[k,inS.filter(w=>gk(w)===k).reduce((s,w)=>s+w.qty,0)]).filter(x=>x[1]).map(([k,c])=>`<i class="${k} ${color&&color!=='gone'&&color!=='drink'&&color!==k?'off':''}" style="flex:${c}"></i>`).join('');
+  if(gone)cs.push(['gone','נגמרו',gone]);
+  if(tab==='best')rBest();
+  $('stn').hidden=!(OWNER&&me&&ready()&&metaIn&&!meta.statOk);
+
+  const od=odd().length;$('odd').hidden=!od;$('odd').textContent=od===1?'בקבוק אחד רשום כנראה בסוג משקה לא נכון. לבדיקה ותיקון':od+' בקבוקים רשומים כנראה בסוג משקה לא נכון. לבדיקה ותיקון';
+  const ne=needs().length;$('est').hidden=!(K()&&ne);if(!estBusy)$('est').textContent=ne===1?'ליין אחד אין חלון שתייה. להעריך עכשיו':'ל־'+ne+' יינות אין חלון שתייה. להעריך עכשיו';
+  $('aist').textContent=K()?'מוגדר. צילום תווית ימלא את הפרטים, וחלון השתייה יוערך אוטומטית.':'עוד לא הופעל. עד אז אפשר לצלם תווית לשמירה, לסרוק ברקוד ולהקליד ידנית.';if(document.activeElement!==$('key')&&!$('key').value)$('key').value=K();
+  if(color&&!cs.some(x=>x[0]===color))color='';
+  $('colors').innerHTML=cs.map(([k,l,c])=>`<button data-color="${k}" aria-pressed="${k===color}">${k==='gone'||k==='drink'?'':`<span class="dot ${k}"></span>`}${l} ${c}</button>`).join('');
+  const lf=drinks.filter(d=>d.left===true&&d.until&&d.date).sort((a,b)=>a.until.localeCompare(b.until));$('opened').hidden=!lf.length;
+  $('opened').innerHTML=lf.length?`<h2>פתוחים עכשיו</h2>${lf.map(d=>`<div class="row ${dayN(d.until)<0?'over':''}"><button class="o" data-d="${esc(d.id)}"><span class="dot ${gk(d.wine||{})}"></span><span><b>${esc(title(d.wine||{}))}</b><span class="s">${esc(leftText(d))}</span></span></button><button data-fin="${esc(d.id)}">נגמר</button></div>`).join('')}`:'';
+  const p=drinks.filter(isP).length;$('pend').hidden=!p;$('pend').textContent=p===1?'בקבוק אחד ממתין לדירוג':p+' בקבוקים ממתינים לדירוג';
+  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let L=(color==='gone'?wines.filter(w=>!(w.qty>0)):q.length&&!color?wines:inS).filter(w=>(!color||color==='gone'||fit(w))&&q.every(t=>hay(w).includes(t)));
+  const so=$('sort').value,he=(a,b)=>String(a||'').localeCompare(String(b||''),'he');
+  L=[...L].sort((a,b)=>so==='color'?ord.indexOf(gk(a))-ord.indexOf(gk(b))||he(a.winery,b.winery)||he(title(a),title(b)):so==='drink'?(zone(a).to||9999)-(zone(b).to||9999):so==='winery'?he(a.winery,b.winery)||he(a.name,b.name):so==='vintage'?(a.vintage||9999)-(b.vintage||9999):so==='price'?(worth(b)||0)-(worth(a)||0):so==='score'?(avg(b)||0)-(avg(a)||0):(b.created||0)-(a.created||0));
+  let gc='';
+  $('list').innerHTML=!okW?'':L.length?L.map(w=>{const a=avg(w),c=gk(w);let h='';if(so==='color'&&c!==gc){gc=c;const G=L.filter(x=>gk(x)===c&&x.qty>0),q=G.reduce((s,x)=>s+x.qty,0),v=G.reduce((s,x)=>s+eff(x)*(worth(x)||0),0);h=`<h3 class="m">${glab(c)} <span class="s" style="font-family:Heebo,Arial">${q?btl(q):''}</span></h3>`}return h+`<div class="row b"><button class="o" data-w="${esc(w.id)}"><span class="im">${pic(w)}</span><span><b>${esc(title(w))}</b><span class="s">${esc(sub(w))}</span><span class="st">${isOpen(w)?`<span class="s">פתוח, נשאר: ${lvN(w.lvl)}</span><span class="lvl ${gk(w)}" style="--p:${+w.lvl}%"></span>`:''}${a?`<span class="avg">${a}</span> `:''}${w.qty>0?tag(w):''}${clash(w)?' <span class="tag past">הצבע לא תואם לזן</span>':''}${(w.check||[]).length?' <span class="tag now">פרטים לבדיקה</span>':''}${so==='price'&&worth(w)?` <span class="pr">${money(worth(w))}</span>`:''}${w.qty>0&&brief(w)?`<span class="s" style="display:block">${esc(brief(w))}</span>`:''}</span></span></button><div class="end">${w.qty>0?`<button class="ob" data-open="${esc(w.id)}">${GL}${isOpen(w)?'טעמתי':'פתחתי'}</button>${w.qty>1?`<span class="q">${w.qty} בקבוקים</span>`:''}`:`<span class="s">נגמר</span><button data-buy="${esc(w.id)}">קניתי עוד</button>`}</div>${w.qty>0?extra(w):''}</div>`}).join(''):
+   wines.length?'<div class="empty"><h2>לא נמצא בקבוק מתאים</h2><p>אפשר לשנות את החיפוש או לבטל את הסינון.</p></div>':'<div class="empty"><h2>המלאי עוד ריק</h2><p>צלם תווית או סרוק ברקוד, והבקבוק הראשון יופיע כאן.</p><button class="go" data-add>הוספת בקבוק ראשון</button></div>';
+  rv();
+  const hq=$('hq').value.trim().toLowerCase();
+  const H=drinks.filter(d=>(!$('hf').value||isP(d))&&(!hq||[hay(d.wine||{}),d.notes,...(d.ratings||[]).map(r=>r.who)].join(' ').toLowerCase().includes(hq))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+  let mo='';
+  $('hist').innerHTML=!okD?'':H.length?H.map(d=>{const w=d.wine||{},a=mean(rates(d)),m=(d.date||'').slice(0,7);let h='';if(m!==mo){mo=m;const[y,x]=m.split('-').map(Number);h=`<h3 class="m">${x?esc(new Date(y,x-1,1).toLocaleDateString('he-IL',{month:'long',year:'numeric'})):'ללא תאריך'}</h3>`}
+   return h+`<div class="row"><button class="o" data-d="${esc(d.id)}"><span class="dot ${gk(w)}"></span><span><b>${esc(title(w))}</b><span class="s">${esc([sub(w),fmt(d.date)].filter(Boolean).join(' · '))}</span>${(d.ratings||[]).length?`<br><span class="s">${esc(d.ratings.map(r=>r.who+' '+r.score).join(' · '))}</span>`:''}${d.notes?`<br><span class="note">${esc(d.notes)}</span>`:''}</span></button><div class="end">${a?`<span class="avg">${a}</span>`:isP(d)?`<button data-d="${esc(d.id)}">דרג</button>`:'<span class="s">ללא דירוג</span>'}</div></div>`}).join(''):`<div class="empty"><h2>${drinks.length?'אין תוצאות':'עוד לא נפתח בקבוק'}</h2><p>${drinks.length?'אפשר לשנות את החיפוש או הסינון.':'כשתלחץ "פתחתי" ליד בקבוק, הרישום והדירוג יישמרו כאן.'}</p></div>`;
+  $('last').textContent=meta.lastBackup?'גיבוי אחרון: '+fmt(meta.lastBackup):'עדיין לא נעשה גיבוי.';
+  $('lists').innerHTML=Object.keys(SUG).map(k=>`<datalist id="l-${k}">${[...new Set([...wines.map(w=>w[k]).filter(Boolean),...SUG[k]])].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join('')+`<datalist id="l-who">${[...new Set(drinks.flatMap(d=>(d.ratings||[]).map(r=>r.who)))].filter(x=>x&&x!=='אני').map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`;
+}
+const fact1=w=>{const p=catOf(w),f=p&&FX.src[p.id];return f&&(!f.need||plain([w.name,w.nameEn,w.grape].join(' ')).includes(' '+f.need+' '))?f:null};
+const MINP=5;
+function total(L){const P={},M={};let n=0;for(const s of L){const I=[...new Set((Array.isArray(s.ids)?s.ids:[]).filter(i=>CATI[i]))];if(!I.length)continue;n++;for(const i of I)P[i]=(P[i]||0)+1;for(const m of new Set(I.map(i=>CATI[i].m.mid)))M[m]=(M[m]||0)+1}
+  const top=(o,c)=>Object.entries(o).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,c).map(([i,c])=>({i,c}));return n<MINP?{n,p:[],m:[]}:{n,p:top(P,60),m:top(M,40)}}
+
+const RULES=()=>`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && (request.auth.uid == '${OWNER}'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+    function member() {
+      return admin() || (request.auth != null
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.get('blocked', false) == false);
+    }
+    match /admins/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if admin();
+    }
+    match /users/{uid}/{document=**} {
+      allow read, write: if member() && request.auth.uid == uid;
+    }
+    match /members/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if admin();
+    }
+    match /requests/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'name', 'at'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.at is string
+        && request.resource.data.at.size() <= 10;
+      allow delete: if admin();
+    }
+    match /shares/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ids'])
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() <= 1000;
+      allow delete: if admin() || (request.auth != null && request.auth.uid == uid);
+    }
+    match /public/{doc} {
+      allow read: if member();
+      allow write: if admin();
+    }
+    match /ideas/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 50;
+      allow delete: if admin() || (request.auth != null && request.auth.uid == uid);
+    }
+    match /replies/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if admin();
+    }
+    match /stats/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'at'])
+        && request.resource.data.n is int
+        && request.resource.data.n >= 0
+        && request.resource.data.n <= 100000
+        && request.resource.data.at is string
+        && request.resource.data.at.size() <= 10;
+      allow delete: if admin();
+    }
+  }
+}`;
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const okD=d=>/^\d{4}-\d\d-\d\d$/.test(d||''),fmt=d=>okD(d)?d.split('-').reverse().join('.'):'';
+const ago=d=>okD(d)?Math.max(0,Math.round((new Date(today()+'T12:00')-new Date(d+'T12:00'))/864e5)):null;
+const seen=d=>{const n=ago(d);return n===null?'לא ידוע':n===0?'היום':n===1?'אתמול':n===2?'לפני יומיים':n<60?'לפני '+n+' ימים':fmt(d)};
+const lim=p=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r({code:'timeout'}),15000))]).finally(()=>clearTimeout(t))};
+let tt;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
+const IS=['בבדיקה','מתוכנן','באוויר','לא כרגע'],IK={idea:'רעיון',fix:'שיפור',bug:'תקלה'};
+const TABS=[['home','סקירה'],['join','מצטרפים'],['users','משתמשים'],['ideas','בקשות'],['admins','מנהלים'],['system','מערכת']];
+let me=null,gen=0,D={},bad={},subs=[],tab='home',arm='',q='',jobs=Promise.resolve(),down=false,late=false,pubT=0,hid=0,made=false,fresh=[];
+const COLS=['requests','members','stats','ideas','replies','shares','admins'];
+const L=c=>D[c]||[],got=c=>!!D[c]||!!bad[c];
+const waiting=()=>L('requests').filter(a=>!L('members').some(m=>m.id===a.id));
+const statOf=id=>L('stats').find(x=>x.id===id)||{};
+const nameOf=id=>{const m=L('members').find(x=>x.id===id);return m?m.name||m.email||id:'משתמש שהוסר'};
+const isAdm=id=>id===OWNER||L('admins').some(a=>a.id===id);
+const reps=()=>Object.fromEntries(L('replies').map(x=>[x.id,x.m||{}]));
+const allIdeas=()=>{const P=reps();return L('ideas').flatMap(d=>(Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id&&typeof x.t==='string').map(x=>({...x,u:d.id,...(P[d.id]?.[x.id]||{})}))).sort((a,b)=>String(b.id).localeCompare(String(a.id)))};
+const oldRules=()=>COLS.some(c=>bad[c]==='permission-denied');
+
+function stopAll(){subs.forEach(f=>f());subs=[];clearTimeout(pubT)}
+function listen(){stopAll();const my=++gen,R=Cloud.root();
+  for(const c of COLS)subs.push(R.collection(c).onSnapshot(s=>{if(my!==gen)return;D[c]=s.docs.map(d=>({...d.data(),id:d.id}));delete bad[c];if(!s.metadata.fromCache)after(c);draw()},e=>{if(my!==gen)return;console.error(c,e);bad[c]=e?.code||'error';draw()}));
+  subs.push(R.doc('public/trends').onSnapshot(s=>{if(my!==gen)return;D.trend=s.data()||null;D.trendIn=true;after('trend')},()=>{}))}
+// Totals for the trends page are added up here, and only for active users who agreed
+function after(c){
+  if(c==='members'&&!made&&!L('members').some(m=>m.id===me.uid)){made=true;Cloud.root().doc('members/'+me.uid).set({email:me.email||'',name:'',at:today()}).catch(e=>console.error(e))}
+  if(['shares','members','trend'].includes(c)&&D.shares&&D.members&&D.trendIn){clearTimeout(pubT);const my=gen;pubT=setTimeout(()=>{if(my!==gen)return;const t=total(D.shares.filter(s=>D.members.some(m=>m.id===s.id&&!m.blocked))),o=D.trend;if(JSON.stringify(t)!==JSON.stringify(o&&{n:o.n,p:o.p,m:o.m}))Cloud.root().doc('public/trends').set(t).catch(e=>console.error(e))},2500)}}
+// Changes run one after another, so a quick second edit is never dropped or overwritten
+function act(f,t){const my=gen;jobs=jobs.then(async()=>{if(my!==gen&&!me)return;try{await lim(f(Cloud.root()));toast(t)}catch(e){console.error(e);toast(e?.code==='permission-denied'?'אין הרשאה. ייתכן שצריך לעדכן את הכללים, תחת מערכת.':'הפעולה לא הצליחה ('+(e?.code||'שגיאה')+'). נסה שוב.')}arm='';draw()})}
+const two=(k,a,b)=>arm===k?b:a;
+
+// Nobody is told automatically that they were let in, so the manager sends it: phone share sheet, or a copied text
+const site=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+const note=(m,kind)=>'היי'+(m.name?' '+m.name:'')+(kind==='in'?', אושרת ב-MyCellar ואפשר להיכנס, עם המייל והסיסמה שבחרת בהרשמה. מחכים שם שני בקבוקים לדוגמה: ':', המלאי שלך ב-MyCellar מחכה לבקבוק הראשון. הכי קל לצלם תווית, ולבדוק את הפרטים שהתמלאו: ')+site();
+const nudge=m=>{const n=statOf(m.id).n;return m.blocked||m.id===me.uid||n>0?'':n===0?'first':'in'};
+const V={
+home(){const M=L('members').filter(m=>!m.blocked),S=M.map(m=>statOf(m.id)),wk=S.filter(x=>ago(x.at)!==null&&ago(x.at)<7).length,n=S.reduce((a,x)=>a+(Number.isInteger(x.n)?x.n:0),0),w=waiting().length,i=allIdeas().filter(x=>!x.s).length;
+  return`<h2>סקירה</h2><div class="kp"><div><b>${M.length}</b>משתמשים פעילים</div><div><b>${wk}</b>נכנסו בשבוע האחרון</div><div><b>${n}</b>בקבוקים במערכת</div><div><b>${L('shares').filter(x=>M.some(m=>m.id===x.id)).length}</b>משתתפים במגמות</div></div>
+  <h3>מחכה לטיפול</h3>${w||i?`${w?`<div class="row"><span>${w===1?'בקשת הצטרפות אחת':w+' בקשות הצטרפות'}</span><button class="go" data-t="join">לטיפול</button></div>`:''}${i?`<div class="row"><span>${i===1?'בקשה חדשה אחת ממשתמש':i+' בקשות חדשות ממשתמשים'}</span><button class="go" data-t="ideas">לטיפול</button></div>`:''}`:'<p>אין כרגע דבר שמחכה לך.</p>'}
+  <p class="s">מספר הבקבוקים ומועד הכניסה נשלחים רק ממשתמשים שראו את ההודעה על כך.</p>`},
+join(){const Q=waiting();const F=fresh.map(id=>L('members').find(m=>m.id===id)).filter(Boolean);return`<h2>מצטרפים</h2>${F.map(m=>`<div class="card"><b>${esc(m.name||m.email)} אושר</b><p class="s">האפליקציה לא מודיעה לו על כך. שלח לו הודעה בוואטסאפ או במייל.</p><button class="go" data-ms="${esc(m.id)}" data-mk="in">הודעה: אושרת, אפשר להיכנס</button></div>`).join('')}<p><button id="invite">הזמנת משתמש</button></p>${Q.length?Q.map(a=>`<div class="row"><span><b>${esc(a.name||'בלי שם')}</b><div class="s">${esc(a.email)}${okD(a.at)?' · '+fmt(a.at):''}</div></span><span class="act"><button class="go" data-ap="${esc(a.id)}">אישור</button><button data-rj="${esc(a.id)}">${two('rj'+a.id,'דחייה','לחץ שוב לדחייה')}</button></span></div>`).join('')+'<p class="s">אשר רק מי שאתה מכיר ומצפה לו.</p>':'<p>אין בקשות הצטרפות כרגע.</p>'}`},
+users(){const f=q.trim().toLowerCase(),M=[...L('members')].filter(m=>!f||[m.name,m.email].join(' ').toLowerCase().includes(f)).sort((a,b)=>String(statOf(b.id).at||'').localeCompare(String(statOf(a.id).at||''))||String(a.name).localeCompare(String(b.name),'he'));
+  return`<h2>משתמשים</h2><label for="q">חיפוש לפי שם או מייל</label><input id="q" type="search" value="${esc(q)}">${M.map(m=>{const x=statOf(m.id),self=m.id===me.uid,ad=isAdm(m.id);return`<div class="row"><span><b>${esc(m.name||m.email||m.id)}</b> ${m.blocked?'<span class="tag">מושהה</span>':''}${ad?' <span class="s">מנהל</span>':''}<div class="s">${esc(m.email)}<br>${Number.isInteger(x.n)?x.n+' בקבוקים':'אין נתון על בקבוקים'} · כניסה אחרונה: ${seen(x.at)}${okD(m.at)?' · הצטרף '+fmt(m.at):''}</div></span><span class="act">${nudge(m)?`<button data-ms="${esc(m.id)}" data-mk="${nudge(m)}">${nudge(m)==='in'?'הודעת כניסה':'תזכורת'}</button>`:''}${self||ad?'':`<button data-bl="${esc(m.id)}" ${oldRules()?'disabled':''}>${m.blocked?'החזרת גישה':two('bl'+m.id,'השהיה','לחץ שוב להשהיה')}</button>`}</span></div>`}).join('')||'<p>לא נמצאו משתמשים.</p>'}
+  <p class="s">"הודעת כניסה" מופיעה אצל מי שאין עליו נתון, ו"תזכורת" אצל מי שנכנס ועוד לא הזין בקבוק. ההודעה נפתחת לשליחה, ולא נשלחת לבד.</p><p class="s">השהיה עוצרת את הגישה ולא מוחקת בקבוקים. כאן לא רואים את הבקבוקים של אף אחד.</p>`},
+ideas(){const A=allIdeas();return`<h2>בקשות מהמשתמשים</h2>${A.length?`<button id="icopy">העתקת כל הבקשות</button>`+A.map(x=>{const k=esc(x.u+'|'+x.id);return`<div class="card"><b>${esc(nameOf(x.u))}</b> <span class="s">${esc(IK[x.k]||'רעיון')}${okD(x.at)?' · '+fmt(x.at):''}</span><p>${esc(x.t)}</p><label for="is-${k}">סטטוס</label><select id="is-${k}" data-is="${k}"><option value="">חדש</option>${IS.map(o=>`<option ${x.s===o?'selected':''}>${o}</option>`).join('')}</select><label for="ir-${k}">תשובה למשתמש</label><input id="ir-${k}" data-ir="${k}" maxlength="300" value="${esc(x.r||'')}" placeholder="לא חובה"></div>`}).join(''):'<p>עוד אין בקשות.</p>'}`},
+admins(){const ids=[...new Set([OWNER,...L('admins').map(a=>a.id)].filter(Boolean))],C=L('members').filter(m=>!ids.includes(m.id)&&!m.blocked);
+  return`<h2>מנהלים</h2><p>מנהל רואה את כל המסכים כאן, ויכול לאשר, להשהות ולהוסיף מנהלים אחרים. הוא נשאר גם משתמש רגיל.</p>${ids.map(id=>`<div class="row"><span><b>${esc(nameOf(id))}</b>${id===me.uid?' <span class="s">אתה</span>':''}<div class="s">${esc(L('members').find(m=>m.id===id)?.email||'')}${id===OWNER?' מנהל ראשי, מוגדר בכללים':''}</div></span>${id===OWNER||id===me.uid?'':`<button data-ax="${esc(id)}">${two('ax'+id,'הסרה מניהול','לחץ שוב להסרה')}</button>`}</div>`).join('')}
+  <h3>הוספת מנהל</h3>${bad.admins?'<p>אפשר להוסיף מנהלים אחרי עדכון הכללים, תחת מערכת.</p>':C.length?`<label for="na">משתמש קיים</label><select id="na"><option value="">בחר משתמש</option>${C.map(m=>`<option value="${esc(m.id)}">${esc([m.name,m.email].filter(Boolean).join(', '))}</option>`).join('')}</select><p><button id="aadd">${two('aadd','הוספה כמנהל','לחץ שוב לאישור')}</button></p>`:'<p>כדי להוסיף מנהל, הוא צריך קודם להירשם כמשתמש.</p>'}`},
+system(){const B=COLS.filter(c=>bad[c]);return`<h2>מערכת</h2>${B.length?'':'<p>הכללים ב-Firebase מעודכנים והכול מחובר.</p>'}
+  <h3>כללי ההרשאה</h3><p>להחלפה ב-Firebase: Firestore, לשונית Rules. שמור קודם את הקיימים, החלף הכול ולחץ Publish.</p><div class="act"><button id="rcopy" class="${B.length?'go':''}">העתקת הכללים</button></div><pre>${esc(RULES())}</pre>
+  <h3>בדיקת מקורות ליינות</h3><p>העתקת שמות ובצירים של היינות שלך שעוד אין להם מקור לחלון השתייה.</p><button id="wlist">העתקת רשימת היינות שלי</button>
+  ${PROJECT?`<h3>קישורים</h3><p><a href="https://console.firebase.google.com/project/${esc(PROJECT)}/firestore" target="_blank" rel="noopener">Firestore: נתונים וכללים</a><br><a href="https://console.firebase.google.com/project/${esc(PROJECT)}/authentication/users" target="_blank" rel="noopener">Authentication: משתמשים רשומים</a></p>`:''}
+  <p class="s">גרסה 34. מי שיש לו גישה לפרויקט ב-Firebase יכול טכנית לראות את כל הנתונים, ולכן לא נותנים גישה כזו לכל מנהל.</p><button id="out">יציאה מהחשבון</button>`}};
+// A redraw between press and release would swallow the tap
+addEventListener('pointerdown',()=>{down=true},true);for(const k of['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>{down=false;if(late){late=false;draw()}},60),true);
+// Neither while someone is typing or choosing: a replaced field would lose what was entered
+const editing=()=>{const f=document.activeElement;return f&&f.id!=='q'&&/^(INPUT|SELECT)$/.test(f.tagName)&&$('view').contains(f)};
+addEventListener('focusout',()=>setTimeout(()=>{if(late&&!down){late=false;draw()}}));
+function draw(){if(!me)return;if(down||editing()){late=true;return}const n={join:waiting().length,ideas:allIdeas().filter(x=>!x.s).length};
+  $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" ${k===tab?'aria-current="page"':''}>${l}${n[k]?`<b>${n[k]}</b>`:''}</button>`).join('');
+  if(!['requests','members'].every(got)){$('msg').hidden=false;$('msg').textContent='טוען נתונים…';return}
+  const f=document.activeElement,id=$('view').contains(f)?f.id:'',typing=id==='q',p=f?.selectionStart;
+  $('msg').hidden=!oldRules()&&!Object.keys(bad).length;$('msg').className='warn';$('msg').innerHTML=oldRules()?'<b>צריך לעדכן פעם אחת את הכללים ב-Firebase.</b> עד אז חלק מהמסכים לא יעבדו. <button data-t="system">לכללים</button>':'חלק מהנתונים לא נטענו. <button id="again">ניסיון נוסף</button>';
+  $('view').hidden=false;$('view').innerHTML=V[tab]();
+  if(id){const e=$(id);if(e){e.focus({preventScroll:true});if(typing&&p!=null)try{e.setSelectionRange(p,p)}catch{}}}}
+const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m)).catch(()=>toast('ההעתקה נחסמה'));
+function answer(key,o){const[u,id]=key.split('|');act(R=>{const m=reps()[u]||{},n={s:'',r:'',...(m[id]||{}),...o};if(n.r&&!n.s)n.s=IS[0];return R.doc('replies/'+u).set({m:{...m,[id]:n}})},'נשמר, והמשתמש יראה את זה')}
+document.addEventListener('click',e=>{down=false;const b=e.target.closest('button');if(!b)return;if(editing())document.activeElement.blur();const d=b.dataset,sure=k=>{if(arm===k)return true;arm=k;draw();return false};
+  if(d.t){tab=d.t;arm='';draw();scrollTo(0,0)}
+  else if(d.ap){const a=L('requests').find(x=>x.id===d.ap);if(a)act(async R=>{await R.doc('members/'+a.id).set({email:a.email||'',name:a.name||'',at:today()});fresh=[a.id,...fresh.filter(x=>x!==a.id)].slice(0,5);await R.doc('requests/'+a.id).delete()},(a.name||a.email)+' אושר')}
+  else if(d.ms){const m=L('members').find(x=>x.id===d.ms);if(m){const t=note(m,d.mk);navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t,'ההודעה הועתקה. הדבק אותה בוואטסאפ או במייל')}}
+  else if(d.rj){if(sure('rj'+d.rj))act(R=>R.doc('requests/'+d.rj).delete(),'הבקשה נדחתה')}
+  else if(d.bl){const m=L('members').find(x=>x.id===d.bl);if(!m)return;const{id,...o}=m;if(m.blocked)act(R=>R.doc('members/'+id).set({...o,blocked:false}),'הגישה הוחזרה');else if(sure('bl'+id))act(R=>R.doc('members/'+id).set({...o,blocked:true}),'הגישה הושהתה. הבקבוקים לא נמחקו')}
+  else if(d.ax){if(sure('ax'+d.ax))act(R=>R.doc('admins/'+d.ax).delete(),'הוסר מהניהול, ונשאר משתמש רגיל')}
+  else if(b.id==='aadd'){const v=$('na').value;if(!v)return toast('בחר משתמש מהרשימה.');if(arm!=='aadd'){arm='aadd';b.textContent='לחץ שוב לאישור';return}act(R=>R.doc('admins/'+v).set({at:today(),by:me.uid}),nameOf(v)+' הוא עכשיו מנהל')}
+  else if(b.id==='rcopy')copy(RULES(),'הכללים הועתקו');
+  else if(b.id==='icopy')copy(allIdeas().map(x=>[x.at,nameOf(x.u),IK[x.k]||'',x.s||'חדש',x.t.replace(/\s+/g,' ')].join(' | ')).join('\n'),'הבקשות הועתקו');
+  else if(b.id==='wlist')Cloud.db(me.uid).collection('wines').list().then(W=>{const T=[...new Set(W.filter(w=>isW(w)&&w.qty>0&&!fact1(w)?.a).map(w=>[w.winery,w.name,w.nameEn,w.vintage||'בלי בציר'].filter(Boolean).join(' | ')))];T.length?copy(T.join('\n'),'הועתקו '+T.length+' יינות'):toast('לכל היינות יש מקור, או שהמלאי ריק.')}).catch(()=>toast('הקריאה לא הצליחה'));
+  else if(b.id==='invite'){const u=site(),t='מזמין אותך ל-MyCellar, לניהול מלאי היינות והמשקאות שלך. נכנסים לקישור, לוחצים "להרשמה", ומחכים לאישור:';navigator.share?navigator.share({text:t,url:u}).catch(()=>{}):copy(t+' '+u,'ההזמנה הועתקה')}
+  else if(b.id==='again')listen();
+  else if(b.id==='out')Cloud.logout()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.is)answer(d.is,{s:e.target.value});else if(d.ir)answer(d.ir,{r:e.target.value.trim().slice(0,300)})});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;draw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(me&&hid&&Date.now()-hid>20000)listen()});
+$('login').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';try{await Cloud.login($('em').value.trim(),$('pw').value);$('pw').value=''}catch(x){$('lerr').textContent='הכניסה לא הצליחה. בדוק מייל וסיסמה.'}});
+async function begin(u){fresh=[];stopAll();gen++;me=null;D={};bad={};made=false;tab='home';$('hat').hidden=$('tabs').hidden=$('view').hidden=true;$('view').innerHTML='';$('msg').className='';$('login').hidden=!!u;$('msg').hidden=!u;if(!u)return;$('msg').textContent='בודק הרשאה…';const my=gen;
+  let ok=u.uid===OWNER;if(!ok)try{ok=!!await lim(Cloud.root().doc('admins/'+u.uid).get())}catch(e){console.error(e)}if(my!==gen)return;
+  if(!ok){$('msg').innerHTML='<p>העמוד הזה מיועד למנהלים בלבד.</p><p><a href="./">חזרה ל-MyCellar</a></p>';return}
+  me=u;$('hat').hidden=$('tabs').hidden=false;listen();draw()}
+Cloud.init(window.WINE_CONFIG);Cloud.onUser(begin);
+</script>
+</body>
+</html>
